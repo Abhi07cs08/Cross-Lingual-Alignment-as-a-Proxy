@@ -68,6 +68,8 @@ def _cjk_run_to_int(run: str):
 
 # Languages that write decimals with a comma and group thousands with a dot or space.
 COMMA_DECIMAL = {"de", "es", "fr", "ru", "fra", "sw", "swa"}
+# Languages that also group thousands with a plain space ("1 000").
+SPACE_THOUSANDS = {"fr", "fra", "ru"}
 
 
 def _normalise_numbers(text: str, lang: str = "") -> str:
@@ -91,6 +93,9 @@ def _normalise_numbers(text: str, lang: str = "") -> str:
     if not re.search(r"[0-9]", s):
         s = _CJK_RE.sub(lambda m: str(_cjk_run_to_int(m.group(0))), s)
     s = re.sub(r"(?<=\d)[,   ](?=\d{3}(?!\d))", "", s)
+    if lang in SPACE_THOUSANDS:
+        s = re.sub(r"(?<!\d)(\d{1,3})((?: \d{3})+)(?!\d)",
+                   lambda m: m.group(1) + m.group(2).replace(" ", ""), s)
     if lang in COMMA_DECIMAL:
         s = re.sub(r"(?<=\d)\.(?=\d{3}(?!\d))", "", s)
         s = re.sub(r"(?<=\d),(?=\d)", ".", s)
