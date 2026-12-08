@@ -1,14 +1,9 @@
-"""A resource-level proxy per language, for the partial-correlation confound control.
+"""Ordinal resource class per language, used as the covariate in `partial_spearman`.
 
-The number is an ordinal resource class in the spirit of Joshi et al. 2020,
-"The State and Fate of Linguistic Diversity and Inclusion in the NLP World"
-(0 = least-resourced, 5 = English). It is a PROXY, not a measured token count,
-and it is used only as the covariate held fixed in `partial_spearman`, where
-only the ordering matters. Keys are the short ISO codes the harness uses, with
-the AfriMGSM 3-letter variants aliased to the same value.
-
-If a language is missing here it is simply dropped from the partial-correlation
-step (and a note is logged), never guessed.
+Classes follow the taxonomy of Joshi et al. (2020) (0 = least resourced, 5 = English).
+They are a proxy for training-data volume, not a measurement. ISO 639-1 and 639-3 codes
+map to the same class. Languages absent from the table are excluded from the partial
+correlation.
 """
 from __future__ import annotations
 
@@ -20,7 +15,7 @@ RESOURCE_CLASS = {
     # mid resource
     "vi": 3, "id": 3, "fa": 3, "uk": 3, "cs": 3, "ro": 3, "el": 3, "he": 3,
     "th": 3, "bn": 3, "ta": 3, "hu": 3,
-    # lower resource (incl. the African set; 3-letter AfriMGSM keys aliased)
+    # low resource
     "sw": 2, "swa": 2, "zul": 3, "zu": 3, "xho": 2, "xh": 2, "yor": 2, "yo": 2,
     "amh": 2, "am": 2, "hau": 2, "ha": 2, "wol": 2, "wo": 2, "sot": 2, "st": 2,
     "ibo": 1, "ig": 1, "sna": 1, "sn": 1, "lin": 1, "ln": 1, "lug": 1, "lg": 1,
@@ -30,5 +25,5 @@ RESOURCE_CLASS = {
 
 
 def resource_of(iso: str):
-    """Resource class for a harness ISO code, or None if unknown."""
+    """Resource class of an ISO code, or None if not listed."""
     return RESOURCE_CLASS.get(iso)

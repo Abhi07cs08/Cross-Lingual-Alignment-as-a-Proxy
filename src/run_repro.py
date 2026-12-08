@@ -1,26 +1,16 @@
 #!/usr/bin/env python3
-"""MT baseline: reproduce the English-pivot of Al Ali et al. (2026), 'Is English Enough?',
-and extend it to the non-English-pivot analysis.
+"""MT baseline: reproduction of the English-pivot result of Al Ali et al. (2026), with
+additional pivot languages.
 
-Pipeline:
-  1. p-wm sentence reps per layer (FLORES-200 devtest)
-  2. CLA(src, pivot) via ANC at the max-alignment layer, for each pivot (en, plus others)
-  3. 5-shot greedy translation src->tgt, scored with chrF++
-  4. per-target Pearson(CLA, chrF) across source languages, averaged over targets, for each
-     pivot direction, with bootstrap CIs.
+  1. p-wm sentence representations per layer on FLORES-200 devtest.
+  2. CLA(src, p) by ANC at the maximally aligned layer, for each pivot p.
+  3. Five-shot greedy translation src -> tgt, scored with chrF++.
+  4. Per target, correlation of CLA with chrF++ across source languages; the mean over
+     targets is reported for each pivot and for src-tgt.
 
-What this version adds over the first run:
-  - the full language set (not the 12-language slice), toward the paper's 44;
-  - timeout-safe incremental writes: the JSON is rewritten after EVERY translation pair, so
-    a walltime timeout keeps all completed pairs (the first MT run lost everything on a
-    timeout);
-  - a generalized pivot correlation, so alignment-to-{en,es,ru,zh,sw} are all scored, which
-    feeds the "is English special?" analysis directly from the run instead of a separate
-    rerun;
-  - bootstrap CIs on the mean per-target correlation.
-
-Target to reproduce (Al Ali Table 6): src-en Pearson ~0.63-0.88, clearly > src-tgt.
-Offline-safe: run prefetch.py on the login node first. Reuses cla.py and translate.py.
+Reference values (Al Ali et al., Table 6): src-en Pearson 0.63-0.88, above src-tgt.
+Results are written after each language pair. Data and weights must be cached beforehand
+(prefetch.py).
 """
 from __future__ import annotations
 
@@ -31,7 +21,7 @@ from scipy.stats import pearsonr, spearmanr
 from cla import encode, cla_pair
 from translate import translate_hf, chrf_pp
 
-# FLORES-200 codes: a broad high + mid + low resource set (extend toward the paper's 44).
+# ISO code -> FLORES-200 code.
 FLORES = {
     "en": "eng_Latn", "de": "deu_Latn", "es": "spa_Latn", "fr": "fra_Latn",
     "it": "ita_Latn", "pt": "por_Latn", "nl": "nld_Latn", "ru": "rus_Cyrl",
@@ -42,7 +32,7 @@ FLORES = {
     "ko": "kor_Hang", "ja": "jpn_Jpan", "zh": "cmn_Hans", "sw": "swh_Latn",
 }
 
-# Pivots scored for the "is English special?" analysis (must be in --langs).
+# Candidate pivots; those absent from --langs are dropped.
 PIVOT_PREFERENCE = ["en", "es", "ru", "zh", "sw"]
 
 
@@ -57,10 +47,10 @@ def load_flores(codes, n):
 
 
 def per_target_correlation(cla, chrf, languages, pivot="en", method="pearson"):
-    """Mean per-target correlation of alignment vs chrF across source languages.
+    """Mean over targets of corr(CLA, chrF) across source languages.
 
-    pivot="tgt": align each source to the target language it is translating into.
-    pivot=<code>: align each source to a fixed pivot language (e.g. "en", "es").
+    pivot="tgt" uses CLA(src, tgt); any other value uses CLA(src, pivot).
+    Returns (mean, {target: r}).
     """
     fn = pearsonr if method == "pearson" else spearmanr
     per_target = {}
@@ -122,7 +112,8 @@ def main():
     log(f"FLORES loaded ({time.time()-t0:.0f}s)")
 
     tok = AutoTokenizer.from_pretrained(args.model)
-    # do NOT pass output_hidden_states=True at load (it OOMs generate()); encode() asks per-call.
+    # Hidden states are requested per call in encode(); enabling them globally exhausts
+    # memory during generate().
     model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype)
     model.eval().to("cuda" if torch.cuda.is_available() else "cpu")
     log(f"model loaded ({time.time()-t0:.0f}s)")
@@ -131,7 +122,7 @@ def main():
             for iso in codes}
     log(f"encoded reps ({time.time()-t0:.0f}s)")
 
-    # right-hand languages we need alignment to: every pivot and every target
+    # alignment is needed to every pivot and every target
     rhs = sorted(set(pivots) | set(targets))
     cla, chrf = {}, {}
     for s in non_en:
@@ -154,7 +145,7 @@ def main():
             mt, pert = per_target_correlation(cla, chrf, non_en, "tgt", method)
             out[f"src_tgt_{method}"] = mt
             out[f"per_target_tgt_{method}"] = pert
-        # bootstrap CI on the mean per-target correlation, per pivot (resample targets)
+        # percentile bootstrap CI of the mean per-target Pearson r, resampling targets
         for p in pivots:
             _, per = per_target_correlation(cla, chrf, non_en, p, "pearson")
             vals = [v for v in per.values() if v == v]
@@ -172,7 +163,7 @@ def main():
         with open(args.out, "w") as f:
             json.dump(summarise(), f, indent=2)
 
-    dump()  # write the alignment-only state immediately
+    dump()
     for t in targets:
         for s in non_en:
             if s == t:
@@ -183,7 +174,7 @@ def main():
             hyps = translate_hf(model, tok, src_eval, shots,
                                 max_new_tokens=args.max_new_tokens, batch_size=args.batch_size)
             chrf[(s, t)] = chrf_pp(hyps, tgt_ref)
-            dump()  # timeout-safe: rewrite after every pair
+            dump()
             log(f"{s}->{t}  CLA_en={cla.get((s,'en'), float('nan')):.3f}  chrF={chrf[(s,t)]:.1f}")
 
     out = summarise()

@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-"""Aggregate every results/*.json from the run into one table for the write-up.
+"""Summarise all result JSONs in a directory as summary.md and summary.csv.
 
-Reads whatever is in results/ (any model, any task), pulls the headline numbers, and
-writes a Markdown summary plus a flat CSV. Safe to run mid-run: it just reports whatever
-has been written so far. No GPU, no network.
-
-  python src/analyze.py                      # reads ./results, writes results/summary.md + .csv
-  python src/analyze.py --results-dir path   # custom dir
+  python src/analyze.py [--results-dir results]
 """
 from __future__ import annotations
 import argparse, csv, glob, json, os
@@ -50,7 +45,7 @@ def main():
     reason, mt = load(args.results_dir)
 
     lines = ["# Run summary", ""]
-    rows = []  # for CSV
+    rows = []
 
     if reason:
         lines += ["## Reasoning arm (alignment to English vs accuracy)", "",
@@ -66,7 +61,6 @@ def main():
                          "pearson": d.get("src_en_vs_accuracy_pearson"),
                          "spearman": d.get("src_en_vs_accuracy_spearman"),
                          "partial_spearman_resource": part.get("r")})
-        # per-pivot block (is English special?)
         lines += ["", "### Alignment-to-pivot vs accuracy, by pivot (Pearson [95% CI])", ""]
         for name, d in reason:
             piv = d.get("pivots", {})

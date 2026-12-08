@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""Run ONCE on the LOGIN NODE (internet) before any job. Caches the model weights, the
-FLORES+ configs, and the MGSM / AfriMGSM datasets into $HF_HOME so the compute nodes run
-offline.
+"""Download model weights, FLORES+ and MGSM/AfriMGSM into $HF_HOME. Run on a node with
+network access; compute jobs run offline.
 
-  python prefetch.py --task all                                  # MT + both reasoning sets
-  python prefetch.py --task mgsm                                 # one task's data only
-  python prefetch.py --models Qwen/Qwen3-14B-Base,google/gemma-3-12b-pt
-  python prefetch.py --task all --skip-model                     # data only, weights cached
+  python prefetch.py --task {all,mt,mgsm,afrimgsm} [--models id1,id2] [--skip-model]
 
-FLORES+ is gated on HuggingFace: export HF_TOKEN and accept the dataset terms first.
-Gated models (gemma, Ministral) also need the terms accepted on their model page and a
-valid HF_TOKEN. A few FAIL lines on obscure FLORES configs are fine; those langs are
-skipped by the run too.
+FLORES+ and some models are gated and require HF_TOKEN with the terms accepted.
 """
 import argparse, os
 from run_repro import FLORES as MT_FLORES

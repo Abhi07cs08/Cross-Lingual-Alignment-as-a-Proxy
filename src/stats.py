@@ -1,16 +1,8 @@
-"""Correlation statistics for the alignment-vs-performance analysis.
+"""Correlation statistics for alignment versus task performance.
 
-Everything here resamples or residualises at the LANGUAGE level, because a
-language is the unit of observation (one alignment value, one accuracy per
-language). Two things the baseline run did not have:
-
-  - bootstrap confidence intervals, so a correlation comes with an interval
-    instead of a bare point estimate (the language samples are small);
-  - partial correlation controlling for a resource-level proxy, which is the
-    main confound: alignment and accuracy both rise with how much data a
-    language has, so a raw correlation cannot separate the two.
-
-No new dependencies: numpy + scipy only.
+The language is the unit of observation; bootstrap resampling and residualisation are
+performed over languages. Partial correlation controls for resource level, which is
+expected to drive both alignment and performance.
 """
 from __future__ import annotations
 
@@ -25,10 +17,9 @@ def _stat(x: np.ndarray, y: np.ndarray, method: str) -> float:
 
 def corr_with_ci(x, y, method: str = "pearson", n_boot: int = 5000,
                  seed: int = 0, ci: float = 95.0) -> dict:
-    """Point estimate + percentile bootstrap CI, resampling language points.
+    """Correlation with a percentile bootstrap CI over languages.
 
-    Returns nan bounds (not an error) when there are too few points or no
-    variance in a resample, so a thin language set never crashes the run.
+    Bounds are NaN when n < 3 or a variable is constant; degenerate resamples are skipped.
     """
     x = np.asarray(x, float)
     y = np.asarray(y, float)
@@ -56,19 +47,16 @@ def corr_with_ci(x, y, method: str = "pearson", n_boot: int = 5000,
 
 
 def _residualise(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    """Residual of a after a linear fit on b (b is 1-D). Used on ranks."""
+    """Residual of a after ordinary least squares on b (with intercept)."""
     design = np.c_[np.ones_like(b, dtype=float), b.astype(float)]
     coef, *_ = np.linalg.lstsq(design, a.astype(float), rcond=None)
     return a - design @ coef
 
 
 def partial_spearman(x, y, z) -> float:
-    """Spearman partial correlation of x and y controlling for z.
+    """Spearman partial correlation of x and y given z.
 
-    Done the standard way: rank all three, linearly remove z's rank from the
-    ranks of x and y, then correlate the residuals. This holds resource level
-    (z) fixed so what is left is alignment's association with accuracy beyond
-    what resource level already explains.
+    Pearson correlation of the rank residuals of x and y after regressing each on rank(z).
     """
     x = np.asarray(x, float)
     y = np.asarray(y, float)
@@ -97,7 +85,7 @@ def partial_spearman_with_ci(x, y, z, n_boot: int = 5000, seed: int = 0,
     for _ in range(n_boot):
         idx = rng.integers(0, n, n)
         r = partial_spearman(x[idx], y[idx], z[idx])
-        if r == r:  # not nan
+        if r == r:  # skip NaN
             boots.append(r)
     if boots:
         lo, hi = np.percentile(boots, [(100 - ci) / 2, 100 - (100 - ci) / 2])

@@ -1,25 +1,13 @@
 #!/usr/bin/env python3
-"""Reasoning arm: does cross-lingual alignment predict multilingual reasoning accuracy?
+"""Reasoning arm: cross-lingual alignment as a predictor of multilingual reasoning accuracy.
 
-For each language: measure alignment (p-wm + ANC + max-layer, on FLORES) to a set of
-PIVOT languages, and measure reasoning accuracy on MGSM / AfriMGSM with chain-of-thought
-(8-shot native CoT, greedy). Then, across languages, correlate alignment-to-pivot against
-accuracy, for each pivot, with bootstrap CIs, plus a partial correlation that controls for
-a resource-level proxy.
+For each language, CLA to each pivot (p-wm, ANC, maximally aligned layer; FLORES-200) and
+accuracy on MGSM or AfriMGSM (8-shot native chain-of-thought, greedy decoding) are
+measured. Across languages, CLA is correlated with accuracy per pivot, with bootstrap CIs
+and a partial Spearman correlation controlling for resource level.
 
-What this version adds over the first run:
-  - multi-pivot alignment (not just English), so the "is English special?" question is
-    answered on reasoning too, not only translation;
-  - robust answer extraction: non-Latin digits AND Chinese/Japanese numerals, plus common
-    answer markers, which fixes the CJK extraction artifact (zh looked well-aligned but
-    scored near zero because the extractor missed CJK numerals);
-  - bootstrap confidence intervals and a partial correlation controlling for resource level
-    (the main confound);
-  - heavier default settings for the final run.
-
-Robustness: results are written to the JSON after EVERY language, so a walltime timeout
-loses only the language in progress. Any language whose data fails to load is skipped with
-a logged note, not crashed on. Offline-safe: run prefetch.py on the login node first.
+Results are written after each language; languages whose data fail to load are recorded
+and skipped. Data and weights must be cached beforehand (prefetch.py).
 """
 from __future__ import annotations
 import argparse, json, os, re, time, unicodedata
@@ -28,7 +16,7 @@ from cla import encode, cla_pair
 from stats import corr_with_ci, partial_spearman_with_ci
 from resources import resource_of
 
-# iso -> (dataset config name, FLORES+ config for alignment)
+# ISO code -> (dataset config, FLORES+ config)
 MGSM = {
     "en": ("en", "eng_Latn"), "de": ("de", "deu_Latn"), "es": ("es", "spa_Latn"),
     "fr": ("fr", "fra_Latn"), "ru": ("ru", "rus_Cyrl"), "zh": ("zh", "cmn_Hans"),
@@ -45,12 +33,10 @@ AFRIMGSM = {
 }
 DATASETS = {"mgsm": ("juletxara/mgsm", MGSM), "afrimgsm": ("masakhane/afrimgsm", AFRIMGSM)}
 
-# Preferred pivots, in order; only those actually present in the run's languages are used.
-# English is always a pivot/anchor; the others let us test whether English is special.
+# Candidate pivots; those absent from --langs are dropped. English is always included.
 PIVOT_PREFERENCE = ["en", "es", "ru", "zh", "fr"]
 
 
-# ---------- answer extraction ----------
 _CJK_NUM = {"〇": 0, "零": 0, "一": 1, "二": 2, "兩": 2, "两": 2, "三": 3, "四": 4,
             "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10, "百": 100,
             "千": 1000, "萬": 10000, "万": 10000, "億": 10 ** 8, "亿": 10 ** 8}
@@ -58,10 +44,10 @@ _CJK_RE = re.compile("[" + "".join(_CJK_NUM) + "]+")
 
 
 def _cjk_run_to_int(run: str):
-    """Convert a run of CJK numerals (e.g. 二十三) to an int. None if it does not parse."""
-    total = 0      # accumulated at 10^4 boundaries
-    section = 0    # accumulated within the current 10^4 block
-    number = 0     # the pending single digit
+    """Integer value of a run of CJK numerals, e.g. 二十三 -> 23."""
+    total = 0      # sum of completed 10^4 groups
+    section = 0    # value within the current 10^4 group
+    number = 0     # pending digit
     for ch in run:
         v = _CJK_NUM[ch]
         if v >= 10000:
@@ -71,7 +57,7 @@ def _cjk_run_to_int(run: str):
             number = 0
         elif v >= 10:
             if number == 0:
-                number = 1            # bare 十 == 10
+                number = 1            # 十 alone denotes 10
             section += number * v
             number = 0
         else:
@@ -81,7 +67,7 @@ def _cjk_run_to_int(run: str):
 
 
 def _normalise_numbers(text: str) -> str:
-    # per-character digit normalisation: Devanagari/Bengali/Thai/fullwidth -> ASCII
+    # Unicode decimal digits (e.g. Devanagari, Bengali, Thai, full-width) -> ASCII
     out = []
     for ch in text:
         if ch.isdigit():
@@ -90,22 +76,20 @@ def _normalise_numbers(text: str) -> str:
         else:
             out.append(ch)
     s = "".join(out)
-    # CJK ideographic numerals -> ASCII integers
+    # CJK numerals -> ASCII integers
     s = _CJK_RE.sub(lambda m: str(_cjk_run_to_int(m.group(0))), s)
-    # drop thousands separators sitting between digits
+    # remove digit-group separators
     s = re.sub(r"(?<=\d)[, \s](?=\d)", "", s)
     return s
 
 
 def extract_answer(text: str):
-    """Best-effort final integer from a chain-of-thought generation.
+    """Final integer answer of a chain-of-thought generation, or None.
 
-    Order: normalise all numerals, then prefer an explicit answer marker
-    (GSM8k '####', or 'answer is ...', '答案', '=' near the end); otherwise
-    fall back to the last integer in the text.
+    After numeral normalisation, the last match of '#### n', then of an English answer
+    marker ('answer is n', 'total: n', ...), then the last integer in the text.
     """
     t = _normalise_numbers(text)
-    # explicit markers, strongest first
     m = re.findall(r"####\s*(-?\d+)", t)
     if m:
         return _to_int(m[-1])
@@ -123,7 +107,6 @@ def _to_int(s):
         return None
 
 
-# ---------- data ----------
 def flores_sents(fl, n):
     from datasets import load_dataset
     ds = load_dataset("openlanguagedata/flores_plus", fl, split="devtest")
@@ -162,12 +145,9 @@ def generate_cot(model, tok, prompts, max_new_tokens=512, batch_size=8):
     return out
 
 
-# ---------- stats assembly ----------
 def compute_stats(per_lang, pivots):
-    """Correlations of alignment-to-pivot vs accuracy, across languages, per pivot.
-
-    Also a partial Spearman controlling for the resource-level proxy, using the
-    English pivot (the headline direction).
+    """Per pivot, correlation of CLA(lang, pivot) with accuracy across languages; for the
+    English pivot, also the partial Spearman correlation given resource class.
     """
     out = {"pivots": {}}
     for p in pivots:
@@ -182,12 +162,11 @@ def compute_stats(per_lang, pivots):
             "spearman": corr_with_ci(x, y, "spearman"),
             "langs": list(rows),
         }
-    # headline English-pivot keys kept for backward compatibility
+    # top-level English-pivot keys, read by analyze.py
     if "en" in out["pivots"]:
         out["src_en_vs_accuracy_pearson"] = out["pivots"]["en"]["pearson"]["r"]
         out["src_en_vs_accuracy_spearman"] = out["pivots"]["en"]["spearman"]["r"]
         out["n_langs_scored"] = out["pivots"]["en"]["pearson"]["n"]
-    # partial correlation controlling for resource level (English pivot)
     rows = {l: v for l, v in per_lang.items()
             if l != "en" and "accuracy" in v and v.get("cla", {}).get("en") is not None
             and resource_of(l) is not None}
@@ -238,7 +217,7 @@ def main():
     model.eval().to("cuda" if torch.cuda.is_available() else "cpu")
     log(f"model loaded ({time.time()-t0:.0f}s)")
 
-    # cache pivot representations once (English + any other pivots present)
+    # pivot representations are computed once and reused
     pivot_reps = {}
     for p in pivots:
         pivot_reps[p] = encode(model, tok, flores_sents(LMAP[p][1], args.n_align), batch_size=16)
