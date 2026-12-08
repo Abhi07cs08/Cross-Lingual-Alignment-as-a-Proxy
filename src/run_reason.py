@@ -111,6 +111,8 @@ def _to_int(s):
         v = float(s)
     except Exception:
         return None
+    if v != v or v in (float("inf"), float("-inf")) or abs(v) > 1e15:
+        return None   # absurdly long digit strings are not answers
     if abs(v - round(v)) > 1e-6:
         return None
     return int(round(v))
@@ -244,6 +246,30 @@ def cut_generation(text, fmt):
     return cut
 
 
+def _generate_batch(model, tok, batch, stops, max_new_tokens, max_length):
+    """Generate one batch; on CUDA out-of-memory, split it in half and retry."""
+    import torch
+    try:
+        enc = tok(batch, return_tensors="pt", padding=True, truncation=True,
+                  max_length=max_length).to(model.device)
+        kw = dict(max_new_tokens=max_new_tokens, do_sample=False,
+                  pad_token_id=tok.pad_token_id)
+        try:
+            gen = model.generate(**enc, stop_strings=stops, tokenizer=tok, **kw)
+        except (TypeError, ValueError):
+            gen = model.generate(**enc, **kw)
+        new = gen[:, enc["input_ids"].shape[1]:]
+        return tok.batch_decode(new, skip_special_tokens=True)
+    except torch.cuda.OutOfMemoryError:
+        torch.cuda.empty_cache()
+        if len(batch) == 1:
+            raise
+        half = len(batch) // 2
+        first = _generate_batch(model, tok, batch[:half], stops, max_new_tokens, max_length)
+        second = _generate_batch(model, tok, batch[half:], stops, max_new_tokens, max_length)
+        return first + second
+
+
 def generate_cot(model, tok, prompts, fmt, max_new_tokens=512, batch_size=8,
                  max_length=4096):
     """Greedy generation. Prompts are truncated from the LEFT, so the test question is
@@ -265,17 +291,8 @@ def generate_cot(model, tok, prompts, fmt, max_new_tokens=512, batch_size=8,
     try:
         with torch.no_grad():
             for i in range(0, len(prompts), batch_size):
-                enc = tok(prompts[i:i + batch_size], return_tensors="pt", padding=True,
-                          truncation=True, max_length=max_length).to(model.device)
-                kw = dict(max_new_tokens=max_new_tokens, do_sample=False,
-                          pad_token_id=tok.pad_token_id)
-                try:
-                    gen = model.generate(**enc, stop_strings=stops, tokenizer=tok, **kw)
-                except (TypeError, ValueError):
-                    gen = model.generate(**enc, **kw)
-                new = gen[:, enc["input_ids"].shape[1]:]
-                for txt in tok.batch_decode(new, skip_special_tokens=True):
-                    out.append(txt)
+                out.extend(_generate_batch(model, tok, prompts[i:i + batch_size], stops,
+                                           max_new_tokens, max_length))
     finally:
         # encode() pools with positions from the attention mask, but restore anyway
         tok.padding_side, tok.truncation_side = old_side, old_trunc
@@ -328,6 +345,9 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=512)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--dtype", default="bfloat16")
+    ap.add_argument("--only", default="",
+                    help="comma list: evaluate only these languages (the others in --langs "
+                         "are still used as pivots), e.g. to redo one failed language")
     ap.add_argument("--out", default="results/reason.json")
     args = ap.parse_args()
 
@@ -372,7 +392,10 @@ def main():
         with open(args.out, "w") as f:
             json.dump(results, f, indent=2)
 
+    only = [l for l in args.only.split(",") if l]
     for lang in langs:
+        if only and lang not in only:
+            continue
         cfg, fl = LMAP[lang]
         rec = {"cla": {}}
         try:
