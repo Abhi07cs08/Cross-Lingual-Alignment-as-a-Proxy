@@ -1,6 +1,6 @@
 #!/bin/bash
-# Generic one-job runner: one (model, task) per job. Normally launched by dispatch.sh,
-# which sets --account / --gpus-per-node / --time per cluster. Can also be run directly:
+# One (model, task) job. Normally submitted by dispatch.sh, which sets --account,
+# --gpus-per-node and --time. Direct use:
 #   sbatch --account=def-annielee --gpus-per-node=a100:1 --time=24:00:00 \
 #          slurm/submit_run.sh Qwen/Qwen3-14B-Base mgsm
 #SBATCH --job-name=cla

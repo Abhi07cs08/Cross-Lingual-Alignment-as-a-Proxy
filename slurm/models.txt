@@ -1,13 +1,12 @@
-# Models for the final run, one HF id per line. Lines starting with # are ignored.
-# dispatch.sh reads this file automatically if MODELS is not set on the command line.
+# Models for dispatch.sh, one Hugging Face id per line; '#' lines are ignored.
+# Used when MODELS is not set in the environment.
 #
-# Ungated, already cached, safe to run now:
+# Ungated:
 Qwen/Qwen3-14B-Base
 #
-# Gated: uncomment AFTER (1) accepting the model's terms on its HF page while logged in,
-# (2) exporting a valid HF_TOKEN, (3) caching it with:
-#       python src/prefetch.py --models <id> --task all --skip-model=false
-# Confirm the exact ids on huggingface.co before enabling; these are the intended families:
+# Gated: accept the model terms, export HF_TOKEN, and cache with
+#       python src/prefetch.py --task all --models <id>
+# before uncommenting. Verify the ids on huggingface.co.
 # google/gemma-3-12b-pt
 # mistralai/Ministral-8B-Instruct-2410
-# Qwen/Qwen3-14B            # the instruct/post-trained sibling of the base model
+# Qwen/Qwen3-14B            # post-trained counterpart of Qwen3-14B-Base

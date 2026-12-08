@@ -1,6 +1,6 @@
 #!/bin/bash
-# Dispatch the full matrix: every model x every task, one SLURM job each.
-# Run from the repo root on the LOGIN NODE, after setup_env.sh and prefetch.py.
+# Submit one SLURM job per (model, task). Run from the repository root on a login node,
+# after setup_env.sh and prefetch.py.
 #
 #   bash slurm/dispatch.sh                 # defaults below
 #   MODELS="Qwen/Qwen3-14B-Base google/gemma-3-12b-pt" TASKS="mgsm afrimgsm" bash slurm/dispatch.sh
@@ -13,10 +13,9 @@ cd "$(dirname "$0")/.."
 : "${ACCOUNT:=def-annielee}"
 : "${GPU:=a100:1}"
 : "${TIME:=24:00:00}"
-# MODELS: space-separated HF ids. Default is the one ungated, already-cached model.
-# Add gated ones (gemma, Ministral) only after accepting their terms + caching via prefetch.
+# MODELS: space-separated Hugging Face ids.
 : "${MODELS:=Qwen/Qwen3-14B-Base}"
-# If slurm/models.txt exists and MODELS was not overridden, read models from it (one per line, # comments ok).
+# Without an explicit MODELS, read slurm/models.txt.
 if [ "${MODELS}" = "Qwen/Qwen3-14B-Base" ] && [ -f slurm/models.txt ]; then
   FROMFILE=$(grep -vE '^\s*(#|$)' slurm/models.txt | tr '\n' ' ')
   [ -n "$FROMFILE" ] && MODELS="$FROMFILE"
