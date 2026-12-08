@@ -27,6 +27,7 @@ def translate_hf(model, tokenizer, sources: List[str], shots: List[Tuple[str, st
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
+    tokenizer.truncation_side = "left"   # never cut the query sentence off the end
 
     out: List[str] = []
     prompts = [build_fewshot_prompt(shots, s) for s in sources]

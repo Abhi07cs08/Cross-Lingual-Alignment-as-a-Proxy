@@ -55,6 +55,10 @@ def per_target_correlation(cla, chrf, languages, pivot="en", method="pearson"):
     fn = pearsonr if method == "pearson" else spearmanr
     per_target = {}
     for tgt in languages:
+        # when the target is the pivot itself, CLA(src, pivot) is src-tgt alignment,
+        # which the English pivot never gets; skip it so all pivots are compared alike
+        if pivot != "tgt" and tgt == pivot:
+            continue
         srcs = []
         for l in languages:
             if l == tgt or (l, tgt) not in chrf:

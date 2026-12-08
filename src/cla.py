@@ -19,7 +19,9 @@ def pwm_pool(hidden: np.ndarray, mask: np.ndarray) -> np.ndarray:
     hidden = np.asarray(hidden, dtype=np.float64)
     mask = np.asarray(mask, dtype=np.float64)
     b, s, _ = hidden.shape
-    w = mask * np.arange(1, s + 1, dtype=np.float64)[None, :]   # w_t = t; assumes right padding
+    # w_t = t, where t counts real tokens only (1, 2, ...), so left and right padding
+    # give identical weights
+    w = mask * np.cumsum(mask, axis=1)
     denom = np.clip(w.sum(1, keepdims=True), 1e-9, None)
     return (hidden * w[:, :, None]).sum(1) / denom
 
@@ -31,6 +33,8 @@ def encode(model, tokenizer, sentences: List[str], batch_size: int = 16,
     if device is None:
         device = "cuda" if torch.cuda.is_available() else "cpu"
     model.eval().to(device)
+    old_side = tokenizer.padding_side
+    tokenizer.padding_side = "right"
     chunks = None
     with torch.no_grad():
         for i in range(0, len(sentences), batch_size):
@@ -43,6 +47,7 @@ def encode(model, tokenizer, sentences: List[str], batch_size: int = 16,
                 chunks = [[] for _ in pooled]
             for li, p in enumerate(pooled):
                 chunks[li].append(p)
+    tokenizer.padding_side = old_side
     return np.stack([np.concatenate(c, 0) for c in chunks], 0).astype(np.float32)
 
 

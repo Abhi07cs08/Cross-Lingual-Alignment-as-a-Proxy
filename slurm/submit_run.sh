@@ -19,6 +19,8 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 MODEL="$1"; TASK="$2"
 if [ -z "$MODEL" ] || [ -z "$TASK" ]; then echo "usage: submit_run.sh <model> <mt|mgsm|afrimgsm>"; exit 2; fi
 slug=$(echo "$MODEL" | tr '/:' '__' | tr '[:upper:]' '[:lower:]')
+# optional: TAG=_v2 bash slurm/dispatch.sh  keeps earlier result files
+slug="${slug}${TAG:-}"
 echo "model=$MODEL task=$TASK slug=$slug"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 cd src

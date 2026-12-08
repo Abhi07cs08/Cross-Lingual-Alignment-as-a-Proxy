@@ -16,7 +16,7 @@ RESOURCE_CLASS = {
     "vi": 3, "id": 3, "fa": 3, "uk": 3, "cs": 3, "ro": 3, "el": 3, "he": 3,
     "th": 3, "bn": 3, "ta": 3, "hu": 3,
     # low resource
-    "sw": 2, "swa": 2, "zul": 3, "zu": 3, "xho": 2, "xh": 2, "yor": 2, "yo": 2,
+    "sw": 2, "swa": 2, "zul": 2, "zu": 2, "xho": 2, "xh": 2, "yor": 2, "yo": 2,
     "amh": 2, "am": 2, "hau": 2, "ha": 2, "wol": 2, "wo": 2, "sot": 2, "st": 2,
     "ibo": 1, "ig": 1, "sna": 1, "sn": 1, "lin": 1, "ln": 1, "lug": 1, "lg": 1,
     "kin": 1, "rw": 1, "orm": 1, "om": 1, "twi": 1, "ak": 1, "ewe": 1, "ee": 1,
