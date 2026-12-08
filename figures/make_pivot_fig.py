@@ -1,5 +1,5 @@
-"""Regenerate the MT-baseline pivot figure from results/mt_baseline_qwen3-14b-base.json.
-Falls back to the recorded numbers if the JSON isn't present yet."""
+"""MT-baseline pivot figure (Qwen3-14B-Base, 12 languages). Values are hard-coded from
+that run."""
 import json, os
 import numpy as np
 import matplotlib as mpl
@@ -12,11 +12,11 @@ mpl.rcParams.update({
 })
 NAVY, SLATE, ACC = "#1f3a6d", "#9aa7bd", "#b4451f"
 
-# recorded result (12 langs, Qwen3-14B-Base) - excluding the failed Hindi target
+# Panel A: mean per-target Pearson r; Hindi target excluded
 targets = ["Spanish", "Russian", "Chinese", "Swahili", "Mean"]
 src_en  = [0.662, 0.730, 0.728, 0.883, 0.751]
 src_tgt = [0.670, 0.714, 0.669, 0.712, 0.691]
-# panel B: alignment-to-English vs chrF, target = Swahili (r = 0.88)
+# Panel B: CLA(src, en) vs chrF++ for target Swahili
 labels = ["de","es","fr","ru","zh","hi","bn","ta","th","tr"]
 cla_en = [0.771,0.764,0.799,0.740,0.733,0.560,0.502,0.418,0.654,0.613]
 chrf   = [30.09,29.95,31.85,26.93,26.14,16.36,20.55,17.15,28.51,26.98]
