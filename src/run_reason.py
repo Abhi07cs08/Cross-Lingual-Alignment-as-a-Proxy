@@ -102,7 +102,9 @@ def _normalise_numbers(text: str, lang: str = "") -> str:
     return s
 
 
-_NUM = r"-?\d+(?:\.\d+)?"
+# A minus sign counts only when it does not follow a letter: Bantu languages attach
+# prefixes with a hyphen ("ngu-3", "ali-16"), which is not a negative number.
+_NUM = r"(?:(?<![^\W\d_])-)?\d+(?:\.\d+)?"
 
 
 def _to_int(s):

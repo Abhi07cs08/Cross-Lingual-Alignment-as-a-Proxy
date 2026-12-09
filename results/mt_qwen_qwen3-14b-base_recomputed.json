@@ -1,0 +1,187 @@
+{
+  "source": "mt_qwen_qwen3-14b-base.json",
+  "pivots_target_ne_pivot": {
+    "en": {
+      "mean_pearson": 0.7698721763598664,
+      "ci_low": 0.5892848303723389,
+      "ci_high": 0.9058815994053315
+    },
+    "es": {
+      "mean_pearson": 0.7618913762738382,
+      "ci_low": 0.5303988884245691,
+      "ci_high": 0.9139672231961125
+    },
+    "ru": {
+      "mean_pearson": 0.7497186433188888,
+      "ci_low": 0.5431012289623168,
+      "ci_high": 0.9104886755322878
+    },
+    "zh": {
+      "mean_pearson": 0.7551016305174425,
+      "ci_low": 0.5216303513817303,
+      "ci_high": 0.9251049207068236
+    },
+    "sw": {
+      "mean_pearson": 0.5907202742402876,
+      "ci_low": 0.2520722322646393,
+      "ci_high": 0.8413554817372575
+    }
+  },
+  "source_level_all": {
+    "langs": [
+      "de",
+      "es",
+      "fr",
+      "it",
+      "pt",
+      "nl",
+      "ru",
+      "pl",
+      "uk",
+      "cs",
+      "ro",
+      "el",
+      "tr",
+      "ar",
+      "he",
+      "fa",
+      "hi",
+      "bn",
+      "ta",
+      "te",
+      "th",
+      "vi",
+      "id",
+      "ko",
+      "ja",
+      "zh",
+      "sw"
+    ],
+    "n": 27,
+    "pearson": {
+      "method": "pearson",
+      "n": 27,
+      "r": 0.7499188497587764,
+      "ci_low": 0.5288481070175965,
+      "ci_high": 0.908238609667514,
+      "n_boot": 5000
+    },
+    "spearman": {
+      "method": "spearman",
+      "n": 27,
+      "r": 0.78998778998779,
+      "ci_low": 0.5398920343678407,
+      "ci_high": 0.9050885573804499,
+      "n_boot": 5000
+    },
+    "partial_spearman_resource": {
+      "n": 27,
+      "r": 0.833498016131968,
+      "ci_low": 0.6237428486212995,
+      "ci_high": 0.9246656196684176,
+      "n_boot": 5000
+    }
+  },
+  "source_level_chrf_ge_10": {
+    "langs": [
+      "de",
+      "es",
+      "fr",
+      "it",
+      "pt",
+      "nl",
+      "ru",
+      "pl",
+      "uk",
+      "cs",
+      "ro",
+      "tr",
+      "ar",
+      "he",
+      "fa",
+      "bn",
+      "ta",
+      "th",
+      "vi",
+      "id",
+      "ko",
+      "ja",
+      "zh",
+      "sw"
+    ],
+    "n": 24,
+    "pearson": {
+      "method": "pearson",
+      "n": 24,
+      "r": 0.7626297684914679,
+      "ci_low": 0.600773515073162,
+      "ci_high": 0.9292072321535563,
+      "n_boot": 5000
+    },
+    "spearman": {
+      "method": "spearman",
+      "n": 24,
+      "r": 0.7139130434782608,
+      "ci_low": 0.3912749064524095,
+      "ci_high": 0.8830283355157865,
+      "n_boot": 5000
+    },
+    "partial_spearman_resource": {
+      "n": 24,
+      "r": 0.7821251412272732,
+      "ci_low": 0.5388679541236236,
+      "ci_high": 0.9048505893459512,
+      "n_boot": 5000
+    }
+  },
+  "source_level_chrf_ge_20": {
+    "langs": [
+      "de",
+      "es",
+      "fr",
+      "it",
+      "pt",
+      "nl",
+      "ru",
+      "pl",
+      "uk",
+      "cs",
+      "ro",
+      "tr",
+      "ar",
+      "he",
+      "fa",
+      "th",
+      "vi",
+      "id",
+      "ko",
+      "ja",
+      "zh",
+      "sw"
+    ],
+    "n": 22,
+    "pearson": {
+      "method": "pearson",
+      "n": 22,
+      "r": 0.7626247668530506,
+      "ci_low": 0.421945877869834,
+      "ci_high": 0.8973404749338139,
+      "n_boot": 5000
+    },
+    "spearman": {
+      "method": "spearman",
+      "n": 22,
+      "r": 0.6318464144551101,
+      "ci_low": 0.2498185585027285,
+      "ci_high": 0.8407348834144422,
+      "n_boot": 5000
+    },
+    "partial_spearman_resource": {
+      "n": 22,
+      "r": 0.7337382511172651,
+      "ci_low": 0.4356695032349826,
+      "ci_high": 0.880044323263454,
+      "n_boot": 5000
+    }
+  }
+}

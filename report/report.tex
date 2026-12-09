@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{mathptmx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\usepackage[section]{placeins}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\ci}[2]{{\footnotesize [#1,\ #2]}}
+
+\title{\vspace{-3em}\textbf{Cross-Lingual Alignment as a Label-Free Proxy for\\ Multilingual Translation and Reasoning}}
+\author{Abhinn Kaushik\\ \small Lee Language Lab}
+\date{\small Fall 2026 term report}
+
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\begin{abstract}
+\noindent
+Measuring a language model's quality in a language requires labelled test data, which is scarcest where measurement matters most. We ask whether a label-free property of the model, the alignment of its internal representations across languages, predicts multilingual generation, whether it does so for chain-of-thought reasoning as well as translation, and whether it adds information beyond a language's resource level. We compute an average neuron-wise correlation over FLORES-200 parallel sentences in a frozen \textsc{Qwen3-14B-Base} and relate it to translation quality across 27 source languages and to mathematical-reasoning accuracy across 25 languages from MGSM and AfriMGSM, holding resource level fixed with a rank partial correlation. Alignment predicts translation quality beyond resource level (partial $\rho = 0.86$, 95\% CI $[0.70, 0.95]$, $p < 0.001$) and predicts reasoning accuracy across languages ($\rho = 0.77$, $p < 0.001$; partial $\rho = 0.41$, $p = 0.047$). For reasoning the relationship is tiered: every language above an alignment of 0.6 reasons within ten points of English, accuracy falls steeply below it, and within the least-aligned band alignment no longer ranks languages. Any high-resource pivot predicts as well as English, because alignment profiles across pivots are nearly identical ($r \geq 0.97$). Cross-lingual alignment is a strong label-free proxy for translation and a reliable indicator of whether a model can reason in a language.
+\end{abstract}
+
+\section{Introduction}
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\textwidth]{fig1_key_finding.png}
+\caption{\textbf{Alignment rises with resource level, yet predicts quality beyond it.} (a) Alignment to English for the 42 languages in the study by ordinal resource class (boxes: quartiles; dots: languages). (b, c) Partial-regression plots of rank residuals after removing resource class from both axes; the slope is the partial correlation. Translation (b, $n = 27$) and mathematical reasoning (c, $n = 25$; filled: MGSM, open: AfriMGSM).}
+\label{fig:key}
+\end{figure}
+
+Large language models serve users in many languages, yet their quality can only be measured where labelled benchmarks exist. For low-resource languages, and for demanding abilities such as multi-step reasoning, those benchmarks are thin or absent. A measurement that predicts multilingual performance \emph{without} labels would show where a model is weak before a benchmark has been built for every language. This is the premise of the laboratory's ProxyLM line of work, which treats inexpensive proxies as predictors of expensive-to-measure performance \citep{proxylm}.
+
+Cross-lingual alignment is a natural candidate. When a model encodes the same sentence in two languages into similar internal representations, those languages are aligned within the model. Alignment can be computed from parallel sentences and forward passes alone, with no task labels and no training, and prior work reports that it tracks downstream quality \citep{mexa,liu2025,alali}. Three questions remain open. The strongest published evidence, ``Is English Enough?'' \citep{alali}, concerns translation and disables chain-of-thought, so it is unknown whether alignment predicts \emph{reasoning}. Alignment and performance both rise with the amount of data a language has, so a raw correlation cannot separate the two. And it is unclear whether English is special as the alignment anchor or simply one well-resourced language among several.
+
+We therefore ask:
+\textbf{RQ1}: does alignment predict generation quality beyond resource level?
+\textbf{RQ2}: does the relationship extend to chain-of-thought mathematical reasoning?
+\textbf{RQ3}: is English a privileged pivot?
+
+Figure~\ref{fig:key} summarises the answer to RQ1 and RQ2. Alignment rises steeply with resource class (Figure~\ref{fig:key}a), which is exactly why the confound matters; yet once resource class is removed from both quantities, alignment still predicts translation quality strongly (Figure~\ref{fig:key}b) and reasoning accuracy positively (Figure~\ref{fig:key}c). Our contributions are:
+\begin{itemize}\setlength\itemsep{0.1em}
+\item \textbf{Resource-controlled evidence for the alignment proxy.} On translation across 27 source languages, alignment predicts chrF++ beyond resource level (partial $\rho = 0.86$, $p < 0.001$).
+\item \textbf{Extension to reasoning.} With chain-of-thought enabled, alignment predicts accuracy across 25 languages and two benchmarks ($\rho = 0.77$), with a positive resource-controlled association ($\rho_{xy\cdot z} = 0.41$, $p = 0.047$).
+\item \textbf{The shape of the reasoning relationship.} Reasoning depends on alignment in tiers: high alignment brings a language close to English, below a threshold accuracy falls steeply, and within the least-aligned band alignment does not rank languages.
+\item \textbf{The hub finding and its mechanism.} Spanish, Russian, Chinese and French predict as well as English on both tasks, because a language's alignment profile is nearly the same whichever pivot is used.
+\item \textbf{A reproducible pipeline} that runs at scale on national computing infrastructure, with every result file and analysis script in one repository.
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{Label-free performance prediction.} ProxyLM \citep{proxylm} predicts multilingual task performance from inexpensive proxy models instead of full evaluation. We study a proxy that needs no auxiliary model at all, only the target model's own representations.
+
+\paragraph{Measuring cross-lingual alignment.} MEXA \citep{mexa} measures per-layer alignment against an English anchor and relates it to performance on understanding tasks, listing generative tasks as a limitation. Al Ali et al.\ \citep{alali} compare many alignment measures on translation and report that alignment to English predicts quality better than alignment to the target language. Liu and Niehues \citep{liu2025} report correlations of 0.56 to 0.70 between middle-layer alignment and cross-lingual transfer. Our measure follows Al Ali et al.\ exactly, so their translation result serves as our validation target.
+
+\paragraph{Alignment and reasoning.} Analyses of latent representations suggest that some models process non-English input through representations close to English \citep{wendler2024,zhao2024}, which motivates English as an anchor. The laboratory's MERLIN \citep{merlin} improves low-resource reasoning through alignment but does not correlate the two. Ravisankar et al.\ \citep{ravisankar} argue that alignment is necessary but not sufficient for reasoning, which makes the shape of the alignment-reasoning relationship, and not only its strength, the quantity of interest.
+
+\paragraph{Multilingual mathematical reasoning.} MGSM \citep{mgsm} translates grade-school mathematics into ten languages besides English, and AfriMGSM \citep{irokobench} extends it to sixteen African languages plus English and French. Multilingual mathematics benchmarks rarely exceed about eleven languages \citep{msvamp}; combining the two benchmarks gives 25 distinct languages for the reasoning analysis.
+
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig2_pipeline.png}
+\caption{\textbf{Measurement pipeline.} The label-free alignment pathway (left) and the task pathway (right) are computed independently from the same frozen model and meet only in the cross-language analysis, which is repeated for each pivot language. Every stage lists its formula, dimensions and the settings used in the reported runs.}
+\label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:pipeline} summarises the procedure. For a language $\ell$ and a pivot language $p$ we obtain a scalar alignment score $\mathrm{CLA}(\ell, p)$ and a scalar task score $\mathrm{perf}(\ell)$, and then ask how well the former predicts the latter across languages.
+
+\paragraph{Alignment.} We take $n = 800$ parallel sentences from the FLORES-200 development-test set \citep{nllb} and pass each through the frozen model once. For sentence $s$ with hidden states $h^{(L)}_t \in \mathbb{R}^{d}$ at layer $L$ and token position $t$, we form a position-weighted mean,
+\begin{equation}
+e^{(L)}_s = \sum_{t=1}^{T} w_t\, h^{(L)}_t, \qquad w_t = \frac{t}{\sum_{t'=1}^{T} t'},
+\end{equation}
+where $t$ counts the sentence's own tokens, so that padding never changes the weights, and stack the $n$ sentence vectors into $E^{(L)}_{\ell} \in \mathbb{R}^{n \times d}$. Alignment at layer $L$ is the mean absolute per-neuron Pearson correlation across the parallel sentences,
+\begin{equation}
+\mathrm{ANC}^{(L)}(\ell, p) = \frac{1}{d} \sum_{j=1}^{d} \left| \mathrm{corr}_s\!\left(E^{(L)}_{\ell, j},\, E^{(L)}_{p, j}\right) \right|,
+\end{equation}
+and the alignment score is taken at the layer of maximal alignment,
+\begin{equation}
+\mathrm{CLA}(\ell, p) = \max_{L}\ \mathrm{ANC}^{(L)}(\ell, p) \in [0, 1].
+\end{equation}
+These choices match Al Ali et al.\ \citep{alali}; the implementation is written from the published definitions and checked against the reference code.
+
+\paragraph{Translation.} Translation uses five-shot prompts of FLORES parallel sentences without an instruction, greedy decoding and chrF++ \citep{chrf} with character order 6, word order 2 and $\beta = 2$. Prompts are truncated from the left so that the sentence to be translated is always kept. Because targets differ in difficulty and a source language is never translated into itself, chrF++ is standardised within each target before it is averaged over the targets of a source,
+\begin{equation}
+\bar{c}(\ell) = \frac{1}{|\mathcal{T}_\ell|} \sum_{\tau \in \mathcal{T}_\ell} \frac{\mathrm{chrF}(\ell \to \tau) - \mu_\tau}{\sigma_\tau},
+\end{equation}
+where $\mathcal{T}_\ell$ is the set of targets other than $\ell$, and $\mu_\tau$ and $\sigma_\tau$ are the mean and standard deviation of chrF++ into target $\tau$ over all sources.
+
+\paragraph{Reasoning.} Reasoning uses MGSM and AfriMGSM with eight native-language chain-of-thought exemplars and greedy decoding. Following the native chain-of-thought format of lm-evaluation-harness, the test question carries the same native question label as the exemplars (for example \emph{Frage:}) and ends with the same answer cue (\emph{Schritt-f\"ur-Schritt-Antwort:}). Generation stops at the first blank line, and the answer is the number that follows the language's own answer phrase (for example \emph{Die Antwort lautet}), which is read from the exemplars, or otherwise the last number of the model's answer. Accuracy is exact match over $M = 250$ problems per language,
+\begin{equation}
+\mathrm{acc}(\ell) = \frac{1}{M} \sum_{i=1}^{M} \mathbf{1}\!\left[\hat{a}_i = a^{*}_i\right].
+\end{equation}
+
+\paragraph{Cross-language analysis.} For each pivot $p$ we correlate $x_\ell = \mathrm{CLA}(\ell, p)$ with $y_\ell = \mathrm{perf}(\ell)$ across languages, excluding $\ell = p$, and report Pearson $r$ and Spearman $\rho$. To hold resource level fixed we compute a rank partial correlation,
+\begin{equation}
+\rho_{xy \cdot z} = \mathrm{corr}\big(\mathrm{res}(R_x \mid R_z),\ \mathrm{res}(R_y \mid R_z)\big),
+\end{equation}
+where $R$ denotes ranks, $\mathrm{res}(\cdot \mid R_z)$ the residual of a linear fit on $R_z$, and $z$ an ordinal resource class following the taxonomy of Joshi et al.\ \citep{joshi2020}. Uncertainty is quantified with bootstrap resamples of languages (5000 for reasoning, 2000 for translation), from which we report standard deviations and percentile 95\% confidence intervals; $p$-values use the $t$ distribution with $n-2$ degrees of freedom, or $n-3$ for the partial correlation.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Model and data.} All results use \textsc{Qwen3-14B-Base} ($d = 5120$, 40 layers). Translation covers 28 FLORES-200 languages with seven targets (Spanish, French, German, Russian, Chinese, Swahili, Turkish), giving 182 translation directions; each of the 27 non-English languages contributes one point to the source-level analysis. Reasoning covers the 11 MGSM and 18 AfriMGSM languages. The pooled reasoning analysis uses the ten non-English MGSM languages and the fifteen AfriMGSM African languages other than Swahili, which MGSM already contains, giving 25 distinct languages. French, which appears in both benchmarks, scores 79.6\% on MGSM and 79.2\% on AfriMGSM, so the two benchmarks are on a common scale.
+
+\paragraph{Infrastructure.} Runs were executed on the Digital Research Alliance of Canada (Narval, A100 40\,GB) under SLURM, with weights and datasets cached for offline execution. Decoding is greedy, so every number is deterministic. Results are written after each language and translation direction, and every generation is saved, so accuracy can be recomputed from the saved outputs without a GPU.\footnote{An earlier run of the reasoning arm used English-only question delimiters; all reasoning numbers in this report come from the native-format evaluation described in Section~\ref{sec:method}.}
+
+\paragraph{Validation of the measure.} Table~\ref{tab:valid} compares our translation results with the published reference. The English-pivot correlation (0.85) lies inside the range reported by Al Ali et al., and it rose from the pilot as the language set grew from 12 to 28. Alignment to the target language predicts slightly better (0.88), which anticipates the pivot result of Section~\ref{sec:f4}.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Validation against the published translation result.} Mean over targets of the per-target Pearson correlation between alignment and chrF++. The pilot used 12 languages and 4 targets; the final run uses 28 languages and 7 targets. $\Delta$ is final minus pilot. The reference range is that reported by Al Ali et al.\ across their models.}
+\label{tab:valid}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Alignment used & Reference & Pilot & Final & $\Delta$ \\
+\midrule
+Source to English & 0.63 to 0.88 & 0.75 & 0.85 & $+0.10$ \\
+Source to target & below English & 0.69 & 0.88 & $+0.19$ \\
+\midrule
+Languages / targets & 44 languages & 12 / 4 & 28 / 7 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+Results are ordered by how directly they answer the research questions. Table~\ref{tab:main} collects the principal estimates.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Principal estimates.} Each cell gives the correlation between alignment to English and performance $\pm$ its bootstrap SD, with the 95\% bootstrap CI beneath. Partial $\rho$ holds ordinal resource class fixed. Significance: $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$. Bold marks the principal results. Translation uses chrF++ standardised per target; reasoning uses accuracy.}
+\label{tab:main}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Task & $n$ & Pearson $r$ & Spearman $\rho$ & Partial $\rho$ (resource) \\
+\midrule
+Translation (FLORES-200) & 27 & $0.91^{***} \pm 0.05$ & $0.83^{***} \pm 0.09$ & $\mathbf{0.86^{***} \pm 0.06}$ \\
+ & & \ci{0.78}{0.96} & \ci{0.62}{0.95} & \ci{0.70}{0.95} \\[2pt]
+Reasoning, pooled & 25 & $0.97^{***} \pm 0.01$ & $\mathbf{0.77^{***} \pm 0.12}$ & $\mathbf{0.41^{*} \pm 0.24}$ \\
+ & & \ci{0.95}{0.99} & \ci{0.45}{0.91} & \ci{-0.13}{0.78} \\[2pt]
+\quad MGSM & 10 & $0.93^{***} \pm 0.12$ & $0.71^{*} \pm 0.24$ & $0.12 \pm 0.50$ \\
+ & & \ci{0.68}{0.99} & \ci{0.06}{0.99} & \ci{-0.85}{0.98} \\[2pt]
+\quad AfriMGSM, African languages & 16 & $0.81^{***} \pm 0.40$ & $0.19 \pm 0.30$ & $0.03 \pm 0.30$ \\
+ & & \ci{-0.34}{0.96} & \ci{-0.46}{0.72} & \ci{-0.51}{0.62} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finding 1: alignment predicts translation quality beyond resource level}
+\label{sec:f1}
+
+To determine whether alignment carries information that resource level does not, we computed the rank partial correlation between alignment to English and standardised chrF++ across the 27 translation source languages, holding resource class fixed. Alignment rises steeply with resource class (Figure~\ref{fig:key}a), so a raw correlation alone could reflect data volume. We found that the association survives the control: partial $\rho = 0.86$ (95\% CI $[0.70, 0.95]$, $p < 0.001$; Figure~\ref{fig:key}b, Table~\ref{tab:main}), above the raw Spearman correlation ($0.83$). The result does not depend on standardising chrF++: with raw chrF++ averages the partial correlation is $0.83$ ($[0.62, 0.93]$, $p < 0.001$; Table~\ref{tab:robust}). This indicates that alignment predicts translation quality independently of resource level, and the increase under control suggests that alignment measures how well a language is represented inside this model more finely than a coarse resource class can.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Robustness of the translation result to how chrF++ is aggregated.} Raw: mean chrF++ over the targets of each source. Standardised: chrF++ $z$-scored within each target before averaging (Section~\ref{sec:method}). Values are correlation [95\% CI over source languages]; all $p < 0.001$; $n = 27$.}
+\label{tab:robust}
+\small
+\begin{tabular}{lccc}
+\toprule
+chrF++ aggregation & Pearson $r$ & Spearman $\rho$ & Partial $\rho$ (resource) \\
+\midrule
+Raw mean & 0.89 \ci{0.76}{0.94} & 0.80 \ci{0.54}{0.92} & 0.83 \ci{0.62}{0.93} \\
+Standardised per target & 0.91 \ci{0.78}{0.96} & 0.83 \ci{0.62}{0.95} & \textbf{0.86} \ci{0.70}{0.95} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finding 2: alignment predicts chain-of-thought reasoning across languages}
+\label{sec:f2}
+
+To establish whether the relationship holds when the model must reason rather than translate, we correlated alignment to English with accuracy across the 25 languages of MGSM and AfriMGSM, with chain-of-thought enabled. Alignment predicted accuracy: $\rho = 0.77$ (95\% CI $[0.45, 0.91]$, $p < 0.001$) and $r = 0.97$ ($p < 0.001$; Table~\ref{tab:main}, Figure~\ref{fig:reason}). Holding resource class fixed, the association remains positive, $\rho_{xy \cdot z} = 0.41$ ($p = 0.047$; Figure~\ref{fig:key}c), with a bootstrap interval ($[-0.13, 0.78]$) that reaches zero. On MGSM alone the ordering is clear ($r = 0.93$, $p < 0.001$; $\rho = 0.71$, $p = 0.022$), although ten languages, six of them in the same resource class, are too few for a resource-controlled estimate ($\rho_{xy \cdot z} = 0.12$, interval $[-0.85, 0.98]$). This indicates that the alignment proxy extends from translation to reasoning, the setting that earlier work left open, and that part of its predictive power on reasoning is independent of resource level, although less of it than on translation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig3_reasoning.png}
+\caption{\textbf{Reasoning depends on alignment in tiers.} Accuracy against alignment to English for the 10 MGSM languages (filled) and 15 AfriMGSM African languages (open); error bars are $\pm 1$ binomial standard error over 250 problems, and the dashed line is English. Above an alignment of about 0.6 every language is within ten points of English; below it accuracy falls steeply; inside the least-aligned band (dashed ellipse) alignment does not rank languages.}
+\label{fig:reason}
+\end{figure}
+
+\subsection{Finding 3: the reasoning relationship is tiered}
+\label{sec:f3}
+
+To characterise the shape of the relationship, we compared accuracy across alignment levels (Figure~\ref{fig:reason}). We found three regimes. The seven languages with alignment above 0.6 all reach between 78.8\% and 85.6\% (mean 82.7\%), within ten points of English (88.8\%). Between alignments of 0.40 and 0.50, accuracy drops from 71.6\% (Bengali) to 57.6\% (Telugu) and 52.0\% (Swahili). Below 0.25, the fifteen AfriMGSM languages reach 3.2\% to 20.4\% (mean 11.8\%), and within this band alignment no longer ranks them ($\rho = 0.01$, $p = 0.97$; $r = 0.13$, $p = 0.66$). The gap between the Pearson ($0.97$) and Spearman ($0.77$) correlations reflects this stepped shape. This indicates that alignment reliably distinguishes languages a model can reason in from languages it cannot, while differences in alignment inside the least-aligned band, which span only 0.13 to 0.23, are too small to separate languages.
+
+\subsection{Finding 4: no pivot is privileged, because alignment is a language-level property}
+\label{sec:f4}
+
+To test whether English is special as the anchor, we repeated the analysis with Spanish, Russian, Chinese and French as pivots on MGSM, and with Spanish, Russian, Chinese, Swahili and the target language itself on translation. We found that every high-resource pivot predicts as well as English (Table~\ref{tab:pivots}, Figure~\ref{fig:hub}b). On MGSM the correlations range from $0.92$ (Spanish) to $0.96$ (Chinese), all with $p < 0.001$ and overlapping intervals; on translation, English ($0.85$), Spanish ($0.88$), Russian ($0.87$) and the target language ($0.88$) are indistinguishable, while Chinese ($0.79$) and the low-resource Swahili pivot ($0.77$) are lower. Figure~\ref{fig:hub}a explains why: a language's alignment to one pivot almost completely determines its alignment to the others. Across languages, the alignment profiles of any two pivots correlate between $0.97$ and $0.999$, and hierarchical clustering separates the languages into the same three groups regardless of pivot. This indicates that the English-pivot effect is better described as a high-resource hub effect, and that alignment behaves as a property of how well a language is integrated into the model's shared representation space rather than of particular language pairs.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Predictive strength by pivot.} Translation: mean over targets of the per-target Pearson correlation between alignment to the pivot and chrF++, skipping the target that equals the pivot, with 95\% CI from resampling source languages; ``target language'' uses alignment to each target. MGSM: Pearson $r \pm$ bootstrap SD with 95\% CI over languages. Significance as in Table~\ref{tab:main}.}
+\label{tab:pivots}
+\small
+\begin{tabular}{lcc}
+\toprule
+Pivot & Translation & MGSM \\
+\midrule
+English & 0.85 \ci{0.72}{0.91} & $0.93^{***} \pm 0.12$ \ci{0.68}{0.99} \\
+Spanish & 0.88 \ci{0.79}{0.93} & $0.92^{***} \pm 0.12$ \ci{0.63}{0.99} \\
+Russian & 0.87 \ci{0.75}{0.92} & $0.94^{***} \pm 0.11$ \ci{0.63}{0.99} \\
+Chinese & 0.79 \ci{0.54}{0.89} & $0.96^{***} \pm 0.11$ \ci{0.71}{0.99} \\
+French & n/a & $0.95^{***} \pm 0.03$ \ci{0.90}{0.99} \\
+Swahili & 0.77 \ci{0.56}{0.88} & n/a \\
+Target language & 0.88 & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_hub.png}
+\caption{\textbf{Alignment is a language-level property, so no pivot is privileged.} (a) Alignment of each MGSM language to each of five pivots, with languages ordered by average-linkage clustering (dendrogram, left); self-alignment cells are blank. Each row is nearly constant across pivots, and the alignment profiles of any two pivots correlate at $r \geq 0.97$. (b) Bootstrap distributions (5000 resamples) of the Pearson correlation between alignment to each pivot and MGSM accuracy. Boxes show quartiles, whiskers the 95\% interval and diamonds the point estimates; all intervals overlap.}
+\label{fig:hub}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Answer to the research questions.} We have shown that a label-free alignment score predicts multilingual translation quality beyond what resource level explains (RQ1), that it predicts chain-of-thought reasoning accuracy across languages with a positive resource-controlled association (RQ2), and that English is not a privileged pivot (RQ3). The first of these carries the most weight: the resource confound is the principal alternative explanation for every alignment-performance correlation in this literature, and on translation it is clearly insufficient.
+
+\paragraph{Relation to prior work.} Our English-pivot correlation for translation (0.85) falls inside the range reported by Al Ali et al.\ \citep{alali}. Unlike in their results, alignment to the target language predicts equally well in our setting; our targets are themselves high-resource hubs, so this agrees with Finding~4. The magnitudes we observe on reasoning exceed the 0.56 to 0.70 that Liu and Niehues \citep{liu2025} report for transfer, and the tiered shape is consistent with Ravisankar et al.\ \citep{ravisankar}: alignment marks whether a language can support reasoning at all, which is what a necessary condition looks like in data, while it does not order languages within the weakest band. The hub finding refines the ``English latent language'' account \citep{wendler2024}: whatever the model's internal processing language, the \emph{predictive} signal is available from any well-represented anchor.
+
+\paragraph{Unexpected findings.} Three results were not anticipated. First, controlling for resource level increased the translation correlation, from 0.83 to 0.86, which suggests that alignment is a sharper, model-specific index of a language's representation than resource class. Second, the high-alignment languages reason almost as well as English, so that above the threshold alignment and accuracy both saturate. Third, alignment profiles across pivots are almost collinear, which turns the pivot question from a comparison between languages into a statement about a single latent property of each language.
+
+\paragraph{New hypotheses.} The tiered shape suggests two hypotheses for the next term. First, the saturation above 0.6 is partly a property of the benchmark: MGSM is grade-school mathematics, which a 14-billion-parameter model solves in most well-represented languages, so a harder multilingual benchmark or a smaller model should spread the upper tier out and test whether alignment also orders languages there. Second, if alignment indexes how well a language is integrated into the shared representation space, it should predict tasks whose answer does not depend on the language, such as mathematics and commonsense reasoning, more strongly than tasks whose answer does, such as cultural or moral judgement. Measured on a shared set of languages, this dissociation holds resource level constant across the comparison, so it cannot be produced by resource level alone.
+
+\paragraph{Implications.} For evaluation practice, the results support alignment as an inexpensive screen: a model is likely to translate well in languages it aligns well with, and an alignment below the threshold is a strong signal that it will not reason reliably in a language, before any benchmark has been built for it. Any high-resource language can serve as the anchor.
+
+\section{Limitations and Future Work}
+\label{sec:limits}
+
+Table~\ref{tab:plan} sets out the experiments that complete the study, in the order they will be run.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Plan for the Winter 2027 term.} Each experiment reuses the pipeline in Figure~\ref{fig:pipeline}. ``Expected outcome'' states the result that would strengthen the current claims; the design is such that the opposite outcome is also informative.}
+\label{tab:plan}
+\small
+\begin{tabular}{p{0.04\textwidth}p{0.27\textwidth}p{0.32\textwidth}p{0.25\textwidth}}
+\toprule
+ & Experiment & What it tests & Expected outcome \\
+\midrule
+1 & MGSM and AfriMGSM on \textsc{gemma-3-12b} and \textsc{Ministral} & Replication of Findings 2 to 4 across model families & Same tiers and hub structure in every model \\
+2 & Smaller \textsc{Qwen3} models and a harder multilingual mathematics set & Whether alignment orders languages inside the upper tier once accuracy is not saturated & Positive ordering above the threshold \\
+3 & XCOPA (commonsense reasoning) & Generality beyond mathematics on a larger language set & Alignment predicts accuracy \\
+4 & Cultural or moral reasoning benchmark & The dissociation hypothesis (Section~\ref{sec:discussion}) & Weaker association than on 1 and 3 \\
+5 & Continuous resource covariate & Robustness of RQ1 and RQ2 to a finer resource measure & Partial correlations remain positive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Additional models.} All results use one model. Running the same pipeline on \textsc{gemma-3-12b} and \textsc{Ministral} tests whether the resource-controlled association, the tiers and the hub structure replicate across model families; for instruction-tuned variants the prompts will use each model's chat template.
+
+\paragraph{Resolution in the least-aligned band.} Alignment values for the African languages span only 0.13 to 0.23. Finer measures, such as word-level alignment or alignment computed on more sentences, will test whether the band contains an ordering that the sentence-level measure cannot resolve.
+
+\paragraph{Statistical power on reasoning.} Multilingual mathematics benchmarks offer about eleven languages each. Pooling benchmarks already raises the reasoning analysis to 25 languages; adding commonsense and cultural reasoning on a shared language set will give the resource-controlled estimate on reasoning a tighter interval.
+
+\paragraph{Translation protocol.} Our translation prompts are tab-separated with a fixed 128-token cap, whereas the reference implementation uses blank-line-separated blocks and a cap of 1.5 times the reference length. Matching the reference format exactly will make the comparison in Table~\ref{tab:valid} like for like.
+
+\paragraph{Scope of the claim.} The analysis establishes predictive validity, which is what a proxy requires; it does not claim that the model uses alignment causally while reasoning.
+
+\section{Conclusion}
+
+A cheap, label-free measure of cross-lingual alignment predicts multilingual generation quality. On translation it does so beyond the amount of data a language has. On chain-of-thought mathematical reasoning it separates the languages a model can reason in from those it cannot, with a positive association beyond resource level, and it is equally predictive from any high-resource anchor because it behaves as a property of the language within the model. Alignment is a credible proxy for multilingual competence, and the tiered shape of the reasoning relationship sets the agenda for the next term: harder benchmarks, more models and the contrast between language-neutral and language-specific reasoning.
+
+\section*{Reproducibility}
+The alignment measure follows published definitions and is checked against the reference code. Decoding is greedy and deterministic. Code, run scripts, result files and every model generation are version-controlled in one repository (\texttt{github.com/Abhi07cs08/Cross-Lingual-Alignment-as-a-Proxy}, private until publication) that the cluster checks out directly. \texttt{rescore\_reason.py} recomputes all reasoning accuracies from the saved generations and \texttt{recompute\_mt.py} recomputes all translation statistics from the saved scores, both without a GPU. Appendix~\ref{app:data} lists every per-language value used in this report.
+
+\input{bib.tex}
+
+\clearpage
+\appendix
+\section{Per-language data}
+\label{app:data}
+
+\begin{table}[!h]
+\centering
+\caption{\textbf{MGSM, per language.} Resource class, alignment to each pivot (``self'' on the diagonal), and accuracy over 250 problems with binomial standard error.}
+\label{tab:app-mgsm}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+Language & Class & CLA en & CLA es & CLA ru & CLA zh & CLA fr & Accuracy (\%) \\
+\midrule
+en & 5 & self & 0.764 & 0.742 & 0.733 & 0.799 & $88.8 \pm 2.0$ \\
+de & 4 & 0.773 & 0.747 & 0.749 & 0.688 & 0.778 & $83.6 \pm 2.3$ \\
+es & 4 & 0.764 & self & 0.736 & 0.680 & 0.787 & $85.6 \pm 2.2$ \\
+fr & 4 & 0.799 & 0.787 & 0.757 & 0.696 & self & $79.6 \pm 2.5$ \\
+ru & 4 & 0.742 & 0.736 & self & 0.686 & 0.757 & $85.2 \pm 2.2$ \\
+zh & 4 & 0.733 & 0.680 & 0.686 & self & 0.696 & $84.4 \pm 2.3$ \\
+ja & 4 & 0.661 & 0.645 & 0.657 & 0.679 & 0.659 & $78.8 \pm 2.6$ \\
+th & 3 & 0.655 & 0.666 & 0.672 & 0.630 & 0.679 & $81.6 \pm 2.5$ \\
+bn & 3 & 0.495 & 0.516 & 0.528 & 0.493 & 0.522 & $71.6 \pm 2.9$ \\
+te & 1 & 0.401 & 0.421 & 0.431 & 0.397 & 0.428 & $57.6 \pm 3.1$ \\
+sw & 2 & 0.404 & 0.442 & 0.436 & 0.367 & 0.449 & $52.0 \pm 3.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{\textbf{Translation, per source language.} Resource class, alignment to English (500 FLORES sentences) and raw chrF++ averaged over the targets other than the source.}
+\label{tab:app-mt}
+\footnotesize
+\begin{tabular}{lccc@{\qquad}lccc}
+\toprule
+Source & Class & CLA en & chrF++ & Source & Class & CLA en & chrF++ \\
+\midrule
+pt & 4 & 0.802 & 45.3 & ar & 4 & 0.681 & 41.4 \\
+fr & 4 & 0.799 & 42.4 & ja & 4 & 0.660 & 38.7 \\
+de & 4 & 0.771 & 42.9 & th & 3 & 0.654 & 40.0 \\
+it & 4 & 0.765 & 42.8 & he & 3 & 0.651 & 42.0 \\
+es & 4 & 0.764 & 40.7 & ko & 4 & 0.640 & 39.0 \\
+id & 3 & 0.747 & 43.3 & tr & 4 & 0.613 & 41.0 \\
+ru & 4 & 0.740 & 40.7 & fa & 3 & 0.603 & 40.2 \\
+zh & 4 & 0.733 & 41.8 & el & 3 & 0.584 & 39.7 \\
+vi & 3 & 0.732 & 42.0 & hi & 4 & 0.560 & 37.8 \\
+ro & 3 & 0.731 & 45.1 & bn & 3 & 0.502 & 36.8 \\
+nl & 4 & 0.718 & 41.5 & ta & 3 & 0.418 & 34.3 \\
+cs & 3 & 0.704 & 43.3 & sw & 2 & 0.416 & 36.3 \\
+uk & 3 & 0.691 & 43.0 & te & 1 & 0.405 & 30.7 \\
+pl & 4 & 0.685 & 41.0 & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{\textbf{AfriMGSM, per language.} Resource class, alignment to English and accuracy over 250 problems with binomial standard error.}
+\label{tab:app-afri}
+\footnotesize
+\begin{tabular}{lccc@{\qquad}lccc}
+\toprule
+Language & Class & CLA en & Acc.\ (\%) & Language & Class & CLA en & Acc.\ (\%) \\
+\midrule
+en & 5 & self & $91.6 \pm 1.8$ & wol & 2 & 0.187 & $4.0 \pm 1.2$ \\
+fr & 4 & 0.799 & $79.2 \pm 2.6$ & ibo & 1 & 0.186 & $3.2 \pm 1.1$ \\
+swa & 2 & 0.404 & $51.2 \pm 3.2$ & sna & 1 & 0.176 & $12.8 \pm 2.1$ \\
+amh & 2 & 0.234 & $20.4 \pm 2.5$ & hau & 2 & 0.176 & $13.6 \pm 2.2$ \\
+xho & 2 & 0.219 & $13.6 \pm 2.2$ & kin & 1 & 0.174 & $16.0 \pm 2.3$ \\
+lin & 1 & 0.209 & $13.6 \pm 2.2$ & lug & 1 & 0.159 & $11.2 \pm 2.0$ \\
+zul & 2 & 0.209 & $12.0 \pm 2.1$ & yor & 2 & 0.156 & $14.8 \pm 2.2$ \\
+twi & 1 & 0.203 & $3.6 \pm 1.2$ & orm & 1 & 0.133 & $18.0 \pm 2.4$ \\
+sot & 2 & 0.203 & $14.4 \pm 2.2$ & ewe & 1 & 0.131 & $5.6 \pm 1.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{exercises.tex}
+
+\end{document}

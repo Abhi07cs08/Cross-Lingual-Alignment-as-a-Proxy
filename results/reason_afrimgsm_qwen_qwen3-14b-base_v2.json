@@ -1,0 +1,486 @@
+{
+  "dataset": "afrimgsm",
+  "model": "Qwen/Qwen3-14B-Base",
+  "measure": "anc",
+  "n_align": 800,
+  "n_reason": 250,
+  "pivots": {
+    "en": {
+      "pearson": {
+        "method": "pearson",
+        "n": 16,
+        "r": 0.9209483009873993,
+        "ci_low": -0.2695527978935498,
+        "ci_high": 0.9810977954308069,
+        "n_boot": 5000
+      },
+      "spearman": {
+        "method": "spearman",
+        "n": 16,
+        "r": 0.25901405099031444,
+        "ci_low": -0.42551096778808667,
+        "ci_high": 0.7621624015743272,
+        "n_boot": 5000
+      },
+      "langs": [
+        "fr",
+        "amh",
+        "swa",
+        "hau",
+        "ibo",
+        "kin",
+        "lin",
+        "lug",
+        "orm",
+        "sna",
+        "sot",
+        "ewe",
+        "wol",
+        "xho",
+        "yor",
+        "zul"
+      ]
+    },
+    "fr": {
+      "pearson": {
+        "method": "pearson",
+        "n": 16,
+        "r": 0.948310874695292,
+        "ci_low": -0.18426726470740612,
+        "ci_high": 0.9900760579673912,
+        "n_boot": 5000
+      },
+      "spearman": {
+        "method": "spearman",
+        "n": 16,
+        "r": 0.35467264936741927,
+        "ci_low": -0.30072055619192867,
+        "ci_high": 0.8171187133705872,
+        "n_boot": 5000
+      },
+      "langs": [
+        "en",
+        "amh",
+        "swa",
+        "hau",
+        "ibo",
+        "kin",
+        "lin",
+        "lug",
+        "orm",
+        "sna",
+        "sot",
+        "ewe",
+        "wol",
+        "xho",
+        "yor",
+        "zul"
+      ]
+    }
+  },
+  "per_lang": {
+    "en": {
+      "cla": {
+        "en": 1.0,
+        "fr": 0.7985930594195919
+      },
+      "cla_en": 1.0,
+      "format": {
+        "q_label": "Question:",
+        "q_sep": " ",
+        "a_label": "Step-by-step answer:",
+        "a_sep": " ",
+        "answer_phrase": "The answer is",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.916,
+      "n": 250,
+      "n_no_answer": 3,
+      "example_prompt": "Question: Roger has 5 tennis balls. He buys 2 more cans of tennis balls. Each can has 3 tennis balls. How many tennis balls does he have now?\nStep-by-step answer: Roger started with 5 balls. 2 cans of 3 tennis balls each is 6 tennis balls. 5 + 6 = 11. The answer is 11.\n\nQuestion: There were nine computers in the server room. Five more computers were installed each day, from monday to thursday. How many computers are now in the server room?\nStep-by-step answer: There are 4 days from monday to thursday. 5 computers were added each day. That means in total 4 * 5 = 20 computers were added. There were 9 computers in the beginning, so now there are 9 + 20 = 29 computers. The answer is 29.\n\nQuestion: Leah had 32 chocolates and her sister had 42. If they ate 35, how many pieces do they have left in total?\nStep-by-step answer: Leah had 32 chocolates and Leah\u2019s sister had 42. That means there were originally 32 + 42 = 74 chocolates. 35 have been eaten. So in total they still have 74 - 35 = 39 chocolates. The answer is 39.\n\nQuestion: Shawn has five toys. For Christmas, he got two toys each from his mom and dad. How many toys does he have now?\nStep-by-step answer: He has 5 toys. He got 2 from mom, so after that he has 5 + 2 = 7 toys. Then he got 2 more from dad, so in total he has 7 + 2 = 9 toys. The answer is 9.\n\nQuestion: Michael had 58 golf balls. On tuesday, he lost 23 golf balls. On wednesday, he lost 2 more. How many golf balls did he have at the end of wednesday?\nStep-by-step answer: Michael started with 58 golf balls and lost 23, so he has 58 - 23 = 35. After he lost 2 more, he has 35 - 2 = 33 balls now. The answer is 33.\n\nQuestion: Olivia has $23. She bought five bagels for $3 each. How much money does she have left?\nStep-by-step answer: 5 bagels for $3 each should cost 5 * 3 = 15 dollars. Olivia had $23 in the beginning, so now she has 23 - 15 = 8 dollars left. The answer is 8.\n\nQuestion: Jason had 20 lollipops. He gave Denny some lollipops. Now Jason has 12 lollipops. How many lollipops did Jason give to Denny?\nStep-by-step answer: Jason started with 20 lollipops, but now he only has 12, so he gave Denny 20 - 12 = 8 lollipops. The answer is 8.\n\nQuestion: If there are 3 cars in the parking lot and 2 more cars arrive, how many cars are in the parking lot?\nStep-by-step answer: There are 3 cars in the beginning, 2 more arrive, so now there should be 3 + 2 = 5 cars. The answer is 5.\n\nQuestion: Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?\nStep-by-step answer:"
+    },
+    "fr": {
+      "cla": {
+        "en": 0.7985930594195919,
+        "fr": 1.0
+      },
+      "cla_en": 0.7985930594195919,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "La r\u00e9ponse est",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.76,
+      "n": 250,
+      "n_no_answer": 4,
+      "example_prompt": "Roger a 5 balles de tennis. Il ach\u00e8te 2 autres bo\u00eetes de balles de tennis en plus. Si chaque bo\u00eete contient 3 balles de tennis, combien de balles de tennis a-t-il maintenant ?\nRoger a commenc\u00e9 avec 5 balles. 2 bo\u00eetes de 3 balles de tennis chacune repr\u00e9sentent 6 balles de tennis. 5 + 6 = 11. La r\u00e9ponse est 11.\n\nIl y avait neuf ordinateurs dans la salle des serveurs. Cinq ordinateurs suppl\u00e9mentaires ont \u00e9t\u00e9 install\u00e9s chaque jour, du lundi au jeudi. Combien d'ordinateurs y a-t-il maintenant dans la salle des serveurs ?\nDe lundi \u00e0 jeudi, il y a 4 jours. 5 ordinateurs ont \u00e9t\u00e9 ajout\u00e9s par jour. Cela signifie qu'au total, 4 x 5 = 20 ordinateurs ont \u00e9t\u00e9 ajout\u00e9s. Comme il y avait 9 ordinateurs au d\u00e9part, il y a maintenant 9 + 20 = 29 ordinateurs. La r\u00e9ponse est 29.\n\nL\u00e9a avait 32 chocolats et sa s\u0153ur en avait 42. Si elles en ont mang\u00e9 35, combien de morceaux leur reste-t-il en tout ?\nL\u00e9a avait 32 chocolats et sa s\u0153ur en avait 42. Cela signifie qu'il y avait \u00e0 l'origine 32 + 42 = 74 chocolats. 35 chocolats ont \u00e9t\u00e9 mang\u00e9s. Il leur en reste donc au total 74 - 35 = 39 chocolats. La r\u00e9ponse est 39.\n\nShawn a cinq jouets. Pour No\u00ebl, papa et maman lui ont offert deux jouets chacun. Combien de jouets a-t-il maintenant ?\nIl a 5 jouets. Il en a re\u00e7u 2 de maman, ce qui fait qu'il a 5 + 2 = 7 jouets. Ensuite, il a re\u00e7u 2 autres jouets de papa. Cela fait donc un total de 7 + 2 = 9 jouets. La r\u00e9ponse est 9.\n\nMichael avait 58 balles de golf. Mardi, il a perdu 23 balles de golf. Mercredi, il en a perdu 2 autres. De combien de balles de golf disposait-il \u00e0 la fin du mercredi ?\nMichael a commenc\u00e9 avec 58 balles de golf et en a perdu 23. Il lui reste donc 58 - 23 = 35. Apr\u00e8s en avoir perdu 2 autres, il lui reste 35 - 2 = 33 balles. La r\u00e9ponse est 33.\n\nOlivia a 23 $. Elle a achet\u00e9 cinq bagels \u00e0 3 $ chacun. Combien d'argent lui reste-t-il ?\n5 bagels \u00e0 3 $ chacun co\u00fbtent 5 x 3 = 15 dollars. Olivia avait 23 dollars au d\u00e9part, il lui reste donc 23 - 15 = 8 dollars. La r\u00e9ponse est 8.\n\nJason avait 20 sucettes. Il en a donn\u00e9 \u00e0 Denny et il ne lui en reste plus que 12 \u00e0 pr\u00e9sent. Combien de sucettes Jason a-t-il donn\u00e9 \u00e0 Denny ?\nAu d\u00e9part, Jason avait 20 sucettes. Il n'en a plus que 12, alors il a donn\u00e9 \u00e0 Denny 20 - 12 = 8 sucettes. La r\u00e9ponse est 8.\n\nS'il y a 3 voitures dans le parking et que 2 autres arrivent, combien de voitures y a-t-il maintenant dans le parking ?\nAu d\u00e9but, il y a 3 voitures, puis 2 autres arrivent. \u00c7a fait donc 3 + 2 = 5 voitures. La r\u00e9ponse est 5.\n\nLes canes de Janet pondent 16 \u0153ufs par jour. Chaque matin, elle en mange trois au petit d\u00e9jeuner et en utilise quatre autres pour pr\u00e9parer des muffins pour ses amis. Ce qui reste, elle le vend quotidiennement au march\u00e9 fermier, au prix de 2 $ l'\u0153uf de cane frais. Combien (en dollars) gagne-t-elle chaque jour au march\u00e9 fermier ?\n"
+    },
+    "amh": {
+      "cla": {
+        "en": 0.2342185516765607,
+        "fr": 0.2663250184072993
+      },
+      "cla_en": 0.2342185516765607,
+      "format": {
+        "q_label": "\u1325\u12eb\u1244:",
+        "q_sep": " ",
+        "a_label": "\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d:",
+        "a_sep": " ",
+        "answer_phrase": "\u1218\u120d\u1231",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.204,
+      "n": 250,
+      "n_no_answer": 20,
+      "example_prompt": "\u1325\u12eb\u1244: \u122e\u1300\u122d 5 \u12e8\u1274\u1292\u1235 \u12b3\u1236\u127d \u12a0\u1209\u1275\u1362 2 \u1270\u1328\u121b\u122a \u12e8\u1274\u1292\u1235 \u12b3\u1235 \u1323\u1233 \u1308\u12db \u1362 \u12a5\u12eb\u1295\u12f3\u1295\u12f3\u1278\u12cd \u1323\u1233\u12c8\u127d  3 \u12e8\u1274\u1292\u1235 \u12b3\u1236\u127d \u12a0\u120f\u1278\u12cd\u1362 \u12a0\u1201\u1295 \u1260\u1320\u1245\u120b\u120b \u1235\u1295\u1275 \u12e8\u1274\u1292\u1235 \u12b3\u1236\u127d \u12a0\u1209\u1275?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: \u122e\u1300\u122d \u1260 5 \u12b3\u1236\u127d \u1300\u1218\u1228 \u1362 2 \u1323\u1223\u12ce\u127d 3 \u1274\u1292\u1235 \u12a5\u12eb\u1295\u12f3\u1295\u12f3\u1278\u12cd \u1232\u1296\u1229\u12a0\u1278\u12cd 6 \u12ed\u1206\u1293\u120d \u1362 5 + 6 = 11 \u1362 \u1235\u1208\u12da\u1205 \u1218\u120d\u1231 11 \u1290\u12cd \u1362\n\n\u1325\u12eb\u1244: \u1260\u1230\u122d\u1268\u122d \u12ad\u134d\u1209 \u12cd\u1235\u1325 \u12d8\u1320\u129d \u12ae\u121d\u1352\u12cd\u1270\u122e\u127d \u1290\u1260\u1229\u1362 \u12a8\u1230\u129e \u12a5\u1235\u12a8 \u1210\u1219\u1235 \u12a0\u121d\u1235\u1275 \u1270\u1328\u121b\u122a \u12ae\u121d\u1352\u12cd\u1270\u122e\u127d \u1260\u12e8\u1240\u1291 \u1262\u1328\u1218\u1229  \u12a0\u1201\u1295 \u1260\u1230\u122d\u1268\u122d \u12ad\u134d\u1209 \u12cd\u1235\u1325 \u1235\u1295\u1275 \u12ae\u121d\u1352\u12cd\u1270\u122e\u127d \u12ed\u1296\u122b\u1209?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: \u12a8\u1230\u129e \u12a5\u1235\u12a8 \u1203\u1219\u1235 3 \u1240\u1293\u1275 \u12a0\u1209\u1362 \u1260\u12e8\u1240\u1291 5 \u12a8\u121d\u1352\u12cd\u1270\u122e\u127d \u1270\u1328\u121d\u1228\u12cb\u120d\u1362 \u12ed\u1205 \u121b\u1208\u1275 \u1260\u1320\u1245\u120b\u120b 4*5 = 20 \u12ae\u121d\u1352\u1270\u122e\u127d \u1270\u1328\u121d\u1228\u12cb\u120d\u1362  \u1218\u1300\u1218\u122a\u12eb \u120b\u12ed \u12d8\u1320\u129d \u12ae\u121d\u1352\u12cd\u1270\u122e\u127d \u1290\u1260\u1229\u1363 \u1235\u1208\u12da\u1205 \u12a0\u1201\u1295 9 + 20 = 29 \u12ae\u121d\u1352\u12cd\u1270\u122e\u127d \u12a0\u1209. \u1218\u120d\u1231 29 \u1290\u12cd\u1362\n\n\u1325\u12eb\u1244: \u120a\u12eb 32 \u1278\u12ae\u120c\u1275 \u1290\u1260\u122b\u1275 \u12a5\u1205\u1277 42 \u1290\u1260\u122f\u1275\u1362  35\u1271\u1295 \u1278\u12ae\u120c\u1275 \u1262\u1260\u1209\u1275  \u1260\u1320\u1245\u120b\u120b \u1235\u1295\u1275 \u1278\u12ae\u120c\u1275 \u12ed\u1240\u122b\u1278\u12cb\u120d?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: \u120a\u12eb 32 \u1278\u12ae\u120c\u1275 \u1290\u1260\u122b\u1275 \u12e8\u120a\u12eb \u12a5\u1205\u1275 \u12f0\u121e 42\u1362 \u12ed\u1205 \u121b\u1208\u1275 \u1218\u1300\u1218\u122a\u12eb \u120b\u12ed 32+42 = 74 \u1278\u12ae\u120c\u1275 \u1290\u1260\u122b\u1278\u12cd\u1362 35 \u1271 \u12a8\u1270\u1260\u120b \u1260\u1320\u1245\u120b\u120b\u12cd 74-35 = 39 \u1278\u12ae\u120c\u1275 \u12ed\u1296\u122b\u1278\u12cb\u120d\u1362 \u1218\u120d\u1231 39 \u1290\u12cd\u1362\n\n\u1325\u12eb\u1244: \u123e\u1295 \u12a0\u121d\u1235\u1275 \u1218\u132b\u12c8\u127b\u12ce\u127d \u12a0\u1208\u12cd\u1362  \u1208\u1308\u1293\u1363 \u12a8\u12a5\u1293\u1271 \u12a5\u1293 \u12a8\u12a0\u1263\u1271  \u12a8\u12a5\u12eb\u1295\u12f3\u1295\u12f3\u1278\u12cd \u1201\u1208\u1275 \u1218\u132b\u12c8\u127b\u12ce\u127d\u1295 \u12a0\u130d\u129d\u1277\u120d\u1362 \u12a0\u1201\u1295 \u1235\u1295\u1275 \u1218\u132b\u12c8\u127b\u12ce\u127d \u12a0\u1209\u1275?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: \u12a0\u121d\u1235\u1275 \u1218\u132b\u12ce\u127b \u12a5\u1208\u12cd\u1362 \u1201\u1208\u1271\u1295 \u12a8\u1293\u1271 \u1262\u12eb\u1308\u129d 5 + 2 = 7 \u1218\u132b\u12c8\u127b \u12ed\u1296\u1228\u12cb\u120d\u1362 \u12a8\u12db \u1270\u1328\u121b\u122a 2 \u12ab\u1263\u1271 \u1232\u12eb\u1308\u129d 7 + 2 = 9 \u1218\u132b\u12ce\u127b \u12ed\u1296\u1228\u12cb\u120d\u1362 \u1218\u120d\u1231 9 \u1290\u12cd\u1362\n\n\u1325\u12eb\u1244: \u121a\u12ab\u12a4\u120d 58 \u12e8\u130e\u120d\u134d \u12b3\u1236\u127d \u1290\u1260\u1229\u1275\u1362 \u121b\u12ad\u1230\u129e\u1208\u1275 23 \u12e8\u130e\u120d\u134d \u12b3\u1236\u127d\u1295 \u1320\u1349\u1260\u1275\u1362 \u12a5\u122e\u1265 \u120b\u12ed\u1363 \u120c\u120b 2 \u1320\u1349\u1260\u1275\u1362 \u12a5\u122e\u1265 \u121d\u123d\u1275 \u120b\u12ed \u1235\u1295\u1275 \u12e8\u130e\u120d\u134d \u12b3\u1236\u127d \u12ed\u1296\u1229\u1273\u120d?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: \u121b\u12ed\u12ad\u120d 58 \u12b3\u1235 \u1290\u1260\u1228\u12cd \u12a5\u1293 23 \u1271 \u1320\u134d\u1270\u12cd\u1260\u1273\u120d \u12eb \u121b\u1208\u1275 58-23  = 35 \u1362 \u12a8\u12db \u1270\u1328\u121b\u122a 2 \u1232\u12eb\u1323 35 - 2 = 33 \u12b3\u1235 \u12ed\u1296\u1228\u12cb\u120d\u1362  \u1218\u120d\u1231 33 \u1290\u12cd\u1362\n\n\u1325\u12eb\u1244: \u12a0\u120a\u126a\u12eb 23 \u12f6\u120b\u122d \u12a0\u120b\u1275 \u1362 5 \u1264\u130d\u120d \u1208\u12a5\u12eb\u1295\u12f3\u1278\u12cd 3 \u12a8\u134d\u1208 \u1265\u1275\u1308\u12db \u1235\u1295\u1275 \u1265\u122d \u12ed\u1240\u122b\u1273\u120d ?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: 5 \u1264\u130d\u120d \u1260 3 \u12f6\u120b\u122d 5 * 3 = 15 \u12f6\u120b\u122d \u12eb\u1235\u12c8\u1323\u120d\u1362 \u12a6\u120a\u126a\u12eb 23 \u12f6\u120b\u122d \u1290\u1260\u122b\u1275 \u1235\u1208\u12da\u1205 23-15 = 8  \u12f6\u120d\u120b\u122d \u12ed\u1240\u122b\u1273\u120d\u1362 \u1218\u120d\u1231 8 \u1290\u12cd\u1362\n\n\u1325\u12eb\u1244: \u12f3\u1230\u1295 20 \u120e\u120a\u1356\u1355 \u1290\u1260\u1228\u12c9 \u1362 \u1208\u12f3\u1292 \u12e8\u1206\u1290 \u12eb\u1205\u120d \u120e\u120a\u1356\u1356\u127d \u1230\u1320\u12cd\u1362 \u12a0\u1201\u1295 \u12f0\u1230\u1295 12 \u120e\u120a\u1356\u1355 \u12a3\u1208\u12c9\u1362 \u12e8\u1235\u1295 \u1208 \u12f3\u1292 \u1235\u1295\u1275 \u120e\u120a\u1356\u1355 \u1230\u1320\u12cd ?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: \u1300\u1230\u1295 \u1260 20 \u120e\u120a\u1356\u1355 \u1290\u12cd \u12e8\u1308\u1218\u1228\u12cd\u1363 \u12a0\u1201\u1295 12 \u1265\u127b \u1290\u12cd \u12eb\u1208\u12cd \u1235\u1208\u12da\u1205 \u1208\u12f3\u1292 20 - 12 = 8 \u120e\u120a\u1356\u1355 \u1230\u1276\u1273\u120d \u1362 \u1218\u120d\u1231 8 \u1290\u12cd\u1362\n\n\u1325\u12eb\u1244: \u1260\u1353\u122d\u12aa\u1295\u130d \u1266\u1273\u12cd 3 \u1218\u12aa\u1296\u127d \u1262\u1296\u1229 \u12a5\u1293 \u1201\u1208\u1275 \u1218\u12aa\u1296\u127d \u12f0\u121e \u12a0\u1201\u1295 \u12f0\u1228\u1231 \u1362 \u1260\u1320\u1243\u120b\u12ed \u1235\u1295\u1275 \u1218\u12aa\u1296\u127d \u12a0\u1209 ?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d: \u1218\u1300\u1218\u122a\u12eb \u120b\u12ed 3 \u1218\u12aa\u1296\u127d \u1290\u1260\u1229 \u1363 \u1201\u1208\u1270 \u1270\u1328\u121b\u122a \u1232\u1218\u1321 3+2 = 5 \u1218\u12aa\u1296\u127d \u12a0\u1209 \u121b\u1208\u1275 \u1290\u12cd\u1362 \u1218\u120d\u1231 5 \u1290\u12cd\u1362\n\n\u1325\u12eb\u1244: \u12e8\u1303\u1294\u1275 \u12f3\u12ad\u12ec\u12ce\u127d \u1260\u1240\u1295 16 \u12a5\u1295\u1241\u120b\u120e\u127d\u1295 \u12ed\u1325\u120b\u1209\u1362 \u1260\u12e8\u1240\u1291 \u1226\u1235\u1275 \u1208\u1241\u122d\u1235 \u1275\u1260\u120b\u1208\u127d \u12a5\u1293 \u1260\u12e8\u1240\u1291 \u1208\u1313\u12f0\u129e\u1279\u12cb \u1260\u12a0\u122b\u1271 \u121b\u134b\u1295 \u1275\u130b\u130d\u122b\u1208\u127d\u1362 \u1240\u122a\u12cd\u1295 \u1260\u12e8\u1240\u1291 \u1260\u12a0\u122d\u1236 \u12a0\u12f0\u122e\u127d \u1308\u1260\u12eb \u1260 2 \u12f6\u120b\u122d \u1208\u12a5\u12eb\u1295\u12f3\u1295\u12f1 \u1275\u12a9\u1235 \u12f3\u12ad\u12ec \u12a5\u1295\u1241\u120b\u120d \u1275\u1238\u1323\u1208\u127d\u1362 \u1260\u12a0\u122d\u1236 \u12a0\u12f0\u122e\u127d \u1308\u1260\u12eb \u1260\u12e8\u1240\u1291 \u1260\u12f6\u120b\u122d \u121d\u1295 \u12eb\u1205\u120d \u1273\u1308\u129b\u1208\u127d?\n\u1260\u1245\u12f0\u121d \u1270\u12a8\u1270\u120d:"
+    },
+    "swa": {
+      "cla": {
+        "en": 0.4039031999911661,
+        "fr": 0.44870315208250844
+      },
+      "cla_en": 0.4039031999911661,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "Jibu ni",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.512,
+      "n": 250,
+      "n_no_answer": 13,
+      "example_prompt": "Roger ana mipira 5 ya tenisi. Ananunua mikebe 2 zaidi ya mipira ya tenisi. Kila mkebe una mipira 3 ya tenisi. Ana mipira mingapi ya tenisi kwa sasa?\nRoger alianza kwa mipira 5. Mikebe 2 yenye mipira 3 ya tenisi kila oja ni mipira 6 ya tenisi. 5 + 6 = 11. Jibu ni 11.\n\nKuna kompyuta tisa katika chumba cha seva. Kompyuta tano zaidi zilisakinishwa kila siku, kuanzia Jumatatu hadi Alhamisi. Kuna kompyuta ngapi wkenye chumba cha seva kufikia sasa?\nKuna siku 4 kuanzia Jumatatu mpaka Alhamisi. Kompyuta 5 ziliongezwa kila siku. Hiyo inamaanisha kuwa kwa jumla kompyuta 4 * 5 = 20 ziliongezwa. Kulikuwa na kompyuta 9 mwanzoni, hivyo sasa kuna kompyuta 9 + 20 = 29. Jibu ni 29.\n\nLeah alikuwa na chokoleti 32 na dadake alikuwa na 42. Iwapo walikula 35, wamesalia na chokoleti ngapi kwa jumla?\nLea alikuwa na chokoleti 32 na dadake Leah alikuwa na 42. Hiyo inamaanisha kuwa awali kulikuwa na chokoleti 32 + 42 + 74. 35 zimeliwa. Hivyo kwa jumla bado kuna chokoleti 74 - 35 = 39. Jibu ni 39.\n\nShawn ana wanasesere watano. Siku ya Krismasi, alipata wanasesere wawili kutoka kwa mamake na babake kila mmoja. Sasa ana wanasesere wangapi kwa sasa?\nAna wanasesere 5. Alipata 2 kutoka kwa mama, hivyo baada ya hapo alikuwa na wanasesere 5 + 2 = 7. Kisha alipata 2 zaidi kutoka kwa baba, hivyo kwa jumla alikuwa na wanasesere 7 + 2 = 9. Jibu ni 9.\n\nMichael alikuwa na mipira 58 ya gofu. Jumanne, alipoteza mipira 23 ya gofu. Jumatano, alipoteza mipira 2 zaidi. Alikuwa na mipira mingapi ya gofu kufikia mwishoni mwa Jumatano?\nMichael alianza na mipira 58 ya gofu na akapoteza 23, hivyo ana 58 - 23 = 35. Baadaye alipoteza 2 zaidi, sasa ana mipira 35 - 2 = 33. Jibu ni 33.\n\nOlivia ana $23. Alinunua bageli tano kwa $3 kila moja. Amesalia na pesa ngapi?\nBageli 5 za $3 kila moja zinafaa kugharimu 5 * 3 = dola 15. Olivia alikuwa na $23 mwanzoni, sasa amesalia na dola 23 - 15 = 8. Jibu ni 8.\n\nJason alikuwa na pipi 20. Alimpa Denny pipi nyingine, Sasa Jason amesalia na pipi 12. Jason alimpa Denny pipi ngapi?\nJason alianza na pipi 20, lakini sasa ana 12, hivyo alimpa Denny pipi 20 - 12 = 8. Jibu ni 8.\n\nIkiwa kuna magari 3 katika eneo la maegesho na magari 2 zaidi yameongezeka, kuna magari mangapi kwa jumla katika eneo la maegesho?\nMwanzoni kuna magari 3, 2 zaidi yameongezeka hivyo kutakuwa na magari 3 + 2 = 5. Jibu ni 5.\n\nBata wa Janet hutaga mayai 16 kila siku. Huwa anakula matatu wakati wa staftahi kila asubuhi na huokea marafiki zake mafini kila siku kwa mayai manne. Huwa anauza yaliyosalia katika soko la wakulima kila siku kwa $2 kwa kila yai la bata. Huwa anatengeneza pesa ngapi katika dola kila siku katika soko la wakulima?\n"
+    },
+    "hau": {
+      "cla": {
+        "en": 0.17603856522436953,
+        "fr": 0.2034422799707213
+      },
+      "cla_en": 0.17603856522436953,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.136,
+      "n": 250,
+      "n_no_answer": 15,
+      "example_prompt": "Reger yana da kwallayan tanis guda 5. Ya \u0199ara siyan katan 2 na kwallayan tanis. Kowanne katan yana da kwallayan tanis 3. Kwallayan tanis guda nawa ya ke dashi yanzu?\nRoger ya fara da kwallo 5, katan 2 na kwallayan tanis 3 kowanne da kwallayan tanis 6. 5+6 = 11. Amsar shine 11.\n\nAkwai na'ura me kwakwalwa guda tara a dakin na'ura me kwakwalwa.na'ura guda biyar aka kara sakawa daga ranar litinin zuwa alhamis.na'urori nawa ne a dakin na'ura me kwakwalwa?\nAkwai kwanaki 4 daga Litinin zuwa Alhamis. An kara kwamfutoci 5 kowacce rana. Wannan yana nufin gaba\u0257aya 4 * 5 = 20 kwamfutocin da aka \u0199ara. Akwai kwamfutoci 9 ddaga farko, to yanzu akwai kwamfutoci 9 + 20 = 29. Amsar ita ce 29.\n\nLeah nada 32 chaculet, yar uwarta kuma 42.gudanawa suka rage musu?\nLead na da cakulan 32, kuma 'yar'uwar Lead tana da 42. Hakan na nufin akwai 32 + 42 = 74 cakulan. Sun ci 35,. Don haka gaba\u0257aya har yanzu suna da 74 - 35 = 39 cakulan. Amsar ita ce 39.4\n\nShawn nada kayan wasa biyar.da krismeti ya samu kayan wasa biyu daga wajen mamanshi da babanshi.kayan wasa nawa ne dashi yanzu?\nYana da kayan wasa 5. Ya samu 2 daga wurin Babar sa, Bayan haka yana da 5 + 2 = 7 kayan wasa. Sannan ya sami karin 2 daga wurin Baban sa, duka yana da 7 + 2 = 9 kayan wasa. Amsar ita ce 9.\n\nMichael na da kwallon guy 58. ranar talata ya batar da kwallon guy 23.ranar laraba ya batar da kwallo biyu. kwallon guy guda nawa yake da su a karshen ranar laraba?\nMichael ya fara da \u0199wallan golf 58 kuma ya rasa 23, don haka yana da 58 - 23 = 35. Bayan ya sake rasa 2, yana da 35 - 2 = 33 balls yanzu. Amsar ita ce 33.\n\nolivia na da $23. ta siya bagal biyar kowanne $3. kudin ta nawa ya saura?\nBurodin bagel 5 akan $3 kowanne ya kamata ya kai 5 * 3 = dala 15. Olivia tana da $23 daga farkon, don haka yanzu tana da 23 - 15 = dala 8 ya rage. Amsar ita ce 8.\n\nJason na da alawar tsinke 20. ya bawa Denny wasu alawar tsinken. yanzu Jason yanada alawar tsinke 12. alawar tsinke nawa Jason ya bawa denny?\nJason ya fara da alawar tsotsa 20, amma yanzu yana da 12 kawai, don haka ya ba Denny 20 - 12 = Alawar tsotsa 8. Amsar ita ce 8.\n\nIdan akwai motoci 3 a wajan ajjiyar motoci kuma motoci 2 suka kara zuwa wajan, motoci nawa ne a wajan ajjiyar motor din?\nAkwai motoci 3 daga farkon, 2 sun zo, don haka yanzu ya kamata a sami 3 + 2 = 5 motoci. Amsar ita ce 5.\n\nAgwagin Janet suna yin \u0199wai 16 a kullun. Tana yin karin kumallo da guda uku kowace safiya, sannan tana gasawa kawayenta guda hudu kullum. A kullum takan sayar da ragowar a kasuwar manoma akan dala 2 akan kowane \u0199wai. Dala nawa take samu a kullum a kasuwar manoma?\n"
+    },
+    "ibo": {
+      "cla": {
+        "en": 0.18612642619291156,
+        "fr": 0.214622480311204
+      },
+      "cla_en": 0.18612642619291156,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "b\u1ee5",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.032,
+      "n": 250,
+      "n_no_answer": 55,
+      "example_prompt": "Roger nwere b\u1ecd\u1ecdl\u1ee5 tenisi 5. \u1ecc z\u1ee5tara mkp\u1ecd b\u1ecd\u1ecdl\u1ee5 tenisi 2 karia. Mkp\u1ecd \u1ecdb\u1ee5la nwere b\u1ecd\u1ecdl\u1ee5 tenisi 3. B\u1ecd\u1ecdl\u1ee5 tenisi ole ka o nwere ugbua?\nRoger malitere iji b\u1ecd\u1ecdl\u1ee5 5. Mkp\u1ecd 2 nke b\u1ecd\u1ecdl\u1ee5 tennis 3 n'otun'otu  b\u1ee5 b\u1ecd\u1ecdl\u1ee5 tennis 6. 5 + 6 = 11. Az\u1ecbza ya  b\u1ee5 11.\n\nE nwere k\u1ecdmp\u1ee5ta itoolu n'ime \u1ee5l\u1ecd server. A na etinye k\u1ecdmp\u1ee5ta ise kwa \u1ee5b\u1ecdch\u1ecb, malite na monday ruo thursday. K\u1ecdmp\u1ee5ta ole ka enwere n'ime \u1ee5l\u1ecd server ugbua?\nEnwere \u1ee5b\u1ecdch\u1ecb 4 malite monday rou thursday. agbakwunye k\u1ecdmp\u1ee5ta 5 kwa \u1ee5b\u1ecdch\u1ecb. nke ah\u1ee5 p\u1ee5tara na ng\u1ee5k\u1ecdta k\u1ecdmp\u1ee5ta 4*5 = 20 ka agbakwunyere. Enwere k\u1ecdmp\u1ee5ta itoolu na mbido, ya b\u1ee5 ugbu a enwere k\u1ecdmp\u1ee5ta 9 + 20 = 29. Az\u1ecbza ya b\u1ee5 29.\n\nLeah nweburu chokoleti 32 ma nwanne ya nwaay\u1ecb nweburu 42. \u1ecc buru na ha riri 35, iberibe ole ka ha nwere f\u1ecdd\u1ee5r\u1ee5 na ng\u1ee5k\u1ecdta?\nLeah nweb\u1ee5r\u1ee5 chocolate 32 ma nwanne nwaany\u1ecb Leah nweb\u1ee5r\u1ee5 42. Nke ah\u1ee5 p\u1ee5tara na ha bu na mbu  chocolate 32 + 42 = 74. E riela 35. Ya b\u1ee5 na ng\u1ee5k\u1ecdta ha ka nwere chocolate 74 - 35 = 39. Az\u1ecbza ya b\u1ee5 39.\n\nShawn nwere ihe egwuregwu ise. Maka ekeresimesi, o nwetara ihe egwuregwu ab\u1ee5\u1ecd n'otun'otu site na nne ya na nna ya. ihe egwuregwu ole ka o nwere ugbu a?\nO nwere ihe egwuregwu 5. O nwetara 2 site na nne ya, mgbe nke a gasiri ka o nwetara ihe egwuregwu 5 + 2 = 7. Mgbe ahu o nwetara 2 \u1ecdzo site na nna ya, ya b\u1ee5 na ng\u1ee5k\u1ecdta o nwere ihe egwuregwu 7 + 2 = 9. Az\u1ecbza ya b\u1ee5 9.\n\nMichael nwereri b\u1ecd\u1ecdl\u1ee5 golf 58. Na tuesday, o tufuru b\u1ecd\u1ecdl\u1ee5 golf 23. Na wednesday, ab\u1ee5\u1ecd \u1ecdz\u1ecd furu efu. B\u1ecd\u1ecdl\u1ee5 golf ole ka o nwere na ngw\u1ee5cha wednesday?\nMichael malitere iji b\u1ecd\u1ecdl\u1ee5 golf ma 23 furu efu, ya bu o nwere 58 -23 = 35. Emesia 2 \u1ecdz\u1ecd furu efu, o nwere b\u1ecd\u1ecdl\u1ee5 35 - 2 = 33 ugbu a. Az\u1ecbza ya b\u1ee5 33.\n\nOlivia nwere $23. \u1ecc z\u1ee5tara bagels ise maka $3 n'otun'otu. Ego ole ka o nwere f\u1ecdd\u1ee5r\u1ee5?\nbagels 5 maka $3 kwesiri ifu dollar 5 * 3 = 15. Olivia enwela $23 na mbido, ya b\u1ee5 ugbu a o nwere dollar 23 - 15 = 8 f\u1ecdd\u1ee5r\u1ee5. Az\u1ecbza ya b\u1ee5 8.\n\nJason nwere lollipop 20. O nyere Denny \u1ee5f\u1ecdd\u1ee5 lollipop. Ugbua Jason nwere lollipop 12. Lollipop ole ka Jason nyere Denny?\nJason amalitela iji lollipop 20, mana ugbu a o nwere naan\u1ecb 12, ya b\u1ee5 o nyere Denny lollipop 20 - 12 = 8. Aziza ya b\u1ee5 8.\n\n\u1ecc b\u1ee5r\u1ee5 na enwere \u1ee5gb\u1ecdala 3 n'ebe \u1ecdn\u1ecdd\u1ee5 \u1ee5gb\u1ecdala ma 2 \u1ecdz\u1ecd batara, \u1ee5gb\u1ecdala ole n\u1ecd\u1ecd n'ebe \u1ecdn\u1ecdd\u1ee5 \u1ee5gb\u1ecdala?\nE nwere \u1ee5gb\u1ecdala 3 na mbido, 2 \u1ecdz\u1ecd batara, ya b\u1ee5 ugbu a ekwesiri inwe \u1ee5gb\u1ecdala 3 + 2 = 5. Az\u1ecbza ya b\u1ee5 5.\n\n\u1eccb\u1ecdgw\u1ee5 Janet yiri \u00e0kw\u00e1 iri na isii kwa \u1ee5b\u1ecdch\u1ecb. \u1ecc na-eri at\u1ecd maka nri \u1ee5t\u1ee5t\u1ee5 \u1ecdb\u1ee5la ma jiri an\u1ecd gheere nd\u1ecb eny\u1ecb ya ach\u1ecbcha m\u1ecdf\u1ecbn kwa \u1ee5b\u1ecdch\u1ecb. \u1ecc na-ere nd\u1ecb f\u1ecdr\u1ecd n'ahia nd\u1ecb \u1ecdr\u1ee5 ugbo kwa \u1ee5b\u1ecdch\u1ecb $2 maka otu \u00e0kw\u00e1 \u1ecdb\u1ecdgw\u1ee5. Ked\u1ee5 ego d\u1ecdla ole \u1ecd na-enweta kwa \u1ee5b\u1ecdch\u1ecb n'ah\u1ecba nd\u1ecb \u1ecdr\u1ee5 ugbo?\n"
+    },
+    "kin": {
+      "cla": {
+        "en": 0.17416815090033527,
+        "fr": 0.2057495515641227
+      },
+      "cla_en": 0.17416815090033527,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "Igisubizo ni",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.16,
+      "n": 250,
+      "n_no_answer": 22,
+      "example_prompt": "Roger afite amatenesi 5. Aguze udukarito 2 turimo andi matenesi. Agakarito kamwe karimo amatenesi 3. Ubwo afite amatenesi angahe yose hamwe?\nRoger yatangiye afite amatenesi 5. Udukarito 2 turimo amatenesi 6 kuko kamwe kaba karimo amatenesi 3. 5 + 6 = 11. Igisubizo ni 11.\n\nMu cyumba cyigenga ikoranabuhanga harimo mudasobwa icyenda. Buri munsi hashyirwamo izindi eshanu, kuva ku wa Mbere kugera ku wa Kane. Ubwo kugeza ubu muri icyo cyumba harimo mudasobwa zingahe?\nKuva ku wa Mbere kugera ku wa Kane ni iminsi 4. Buri munsi bongeragamo mudasobwa 5. Bisobanura ko umubare wa mudasobwa wongewemo ari 4*5 = 20. Kandi mbere harimo mudasobwa 9. Ubu rero harimo 9 + 20 = 29. Igisubizo ni 29.\n\nLeah afite shokola 32 naho umuvandimwe we afite 42. Nibarya 35 bazaba basigaranye shokola zingahe zose hamwe?\nLeah yari afite shokola 32 naho umuvandimwe we afite 42. Bivuze ko zari 32 + 42 = shokola 74. Izariwe ni 35. Ubwo izisigaye zose hamwe ni 74 - 35 = shokola 39. Igisubizo ni 39.\n\nShawn afite ibikonisho 5. Kuri Noheli ababyeyi be bamuhaye ibindi bibiri bibiri, yaba mama, yaba papa. Ubwo afite ibikinisho bingahe?\nAfite ibikinisho 5. Mama we yamuhaye ibindi 2 ubwo aba agize 5 + 2 = ibikinisho 7. Na papa we amuha ibindi 2 ubwo agira 7 + 2 = ibikinsiho 9. Igisubizo ni 9.\n\nMichael yari afite udupira 58 twa golufe. Ku wa kabiri yabuza udupira 23. Ku wa Gatatu abura utundi 2. Mbese ubwo ku wa Gatatu bwije asigaranye udupira twa golufe tungahe?\nMichael yari afite imipira 58 ya golufe aza kuburamo 23 asigarana 58 - 23 = 35. Hanyuma yongeye kuburamo indi 2 asigarana 35 - 2 = 23. Igisubizo ni 33.\n\nOlivia afite amadorari y'Abanyamerika 23. Yaguze imigati itanu ya bagel ku madorari 3 buri mugati. Ese ubwo asigaranye amafaranga angahe?\nNiba buri mugati wa bagel mu migati 5 ugura amadorari y'Abanyamerika 3, ubwo izagurwa amadorari angana na 5 * 3 = 15. Mbere Olivia yari afite amadorari 23. Ubwo rero ubu asigaranye 23 - 15 = amadorari 8. Igisubizo ni 8.\n\nJason yari afite bombo zo ku gati 20. Zimwe yazihaye Denny. Ubu asigaranye bombo zo ku gati 12. Ubwo Jason yahaye Denny bombo zo ku gati zingahe?\nJason yari afite bombo zo ku gati 20, none ubu asigaranye 12. Yahaye Denny 20 - 12 = 8. Igisubizo ni 8.\n\nNiba muri parikingi harimo imodoka 3 hanyuma hakaza izindi 2, ubwo muri parikingi haraba harimo imodoka zingahe?\nMbere hari imodoka 3 muri parikingi, hazamo izindi 2. Ubwo izirimo ni 3 + 2 = imodoka 5. Igisubizo ni 5.\n\nIgishuhe cya Jane gitera amajyi 16 ku munsi,  buri mugitondo aryamo atatu kandi akora  umugati winshutiye akoresheje ane, agurisha asigaye mwisoko ryabahinzi buri munsi kugichiro cya 2 kuri buri jyi. Na ngahe mumadolali yinjiza ku munsi  mwisoko ryabahinzi ?\n"
+    },
+    "lin": {
+      "cla": {
+        "en": 0.20896872000645353,
+        "fr": 0.22362320921248063
+      },
+      "cla_en": 0.20896872000645353,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.136,
+      "n": 250,
+      "n_no_answer": 21,
+      "example_prompt": "Roger azali na 5 balles ya tennis. Asombaka bidons mibale mosusu ya ba balles ya tennis. Bidon mokomoko ezali na bale ya tennis 3. Sikoyo azali na ba balles ya tennis boni?\nRoger abandaki Na ba mbuma mitano. ba cartons mibale ya ba mbuma misato ya tennis Moko eza na 6 mbuma ya tennis. 5+6=11. eyano eza 11.\n\nEzalaki na ba ordinatere neuf na shambre ya ba serveurs. Ba ordinatere mitano mosusu ebakisamaki mokolo na mokolo, kobanda mokolo ya mibale tii mokolo ya minei. Ba ordinateurs boni ezali sikoyo na salle ya serveur?\nEzali na mikolo 4 kobanda mokolo ya mibale tii mokolo ya minei. Bazalaki kobakisa ba ordinatere 5 mokolo na mokolo. Yango elingi koloba na mobimba 4 * 5 = 20 ordinateurs ebakisami. Na ebandeli ezalaki na ba ordinateurs 9, yango wana sikoyo ba ordinateurs ezali 9 + 20 = 29. Eyano ezali 29.\n\nLeah azalaki na ba chocolats 32 mpe ndeko na ye ya mwasi azalaki na 42. Soki baliaki 35, batikali na biteni boni ?\nLeah azalaki na ba chocolats 32, leki ya Leah azalaki na 42. Yango elingi koloba que na ebandeli ezalaki na ba chocolats 32 + 42 = 74. 35 Elyami deja. Donc na total bazali kaka na 74 - 35 = 39 chocolats. Eyano ezali 39.\n\nShawn azali na biloko mitano ya kosakana. Mpo na Noele, azwaki biloko mibale ya kosakana mokomoko epai ya mama mpe tata na ye. Sikawa azali na biloko boni ya kosakana na yango?\nAza na 5 jouets. Azuaki 2 epayi ya maman, donc apr\u00e8s wana aza na 5 + 2 = 7 jouets. Sima azui 2 lisusu epayi ya papa, donc en total aza na 7 + 2 = 9 jouets. Eyano ezali 9.\n\nMichael azalaki na bale 58 ya golf. Na mokolo ya mibale, abungisaki bale 23 ya golf. Na mokolo ya misato, abungisaki bale mibale misusu. Azalaki na ba balles ya golf boni na suka ya mercredi?\nMichael abandaki na 58 balles ya golf mpe abungisaki 23, yango wana azali na 58 - 23 = 35. Sima ya kobungisa 2 lisusu, azali na 35 - 2 = 33 balles sikoyo. Eyano ezali 33.\n\nOlivia azali na dolare 23. Asombaki bagels mitano na dolare 3 mokomoko. Atikali na mbongo boni?\n5 bagels na $3 moko na moko esengeli kozala na talo ya 5 * 3 = 15 dollars. Olivia azalaki na $23 na ebandeli, yango wana sikoyo atikali na 23 - 15 = 8 dollars. Eyano ezali 8.\n\nJason azalaki na ba sucettes 20. Apesaki Denny mwa ba lollipops. Sikoyo Jason azali na ba sucettes 12. Ba lollipops boni Jason apesaki Denny ?\nJason abandaki na 20 sucettes, kasi sikoyo azali kaka na 12, yango apesaki Denny 20 - 12 = 8 sucettes. Eyano ezali 8.\n\nSoki mituka misatu ezali na parking mpe mituka mosusu mibale ebakisami na parking, mituka boni ezali na parking?\nEzali na 3 voitures na ebandeli, 2 misusu ekomi, donc sikoyo ekozala 3 + 2 = 5 voitures. Eyano ezali 5.\n\nMabata ya Janet ezobwaka makei 16 na mokolo. Na ntango nyoso, akolia misato na lipati ya ntango mpe kosalela minei misusu mpo ya kolamba muffin mpo ya baninga. Oyo etikali, akoteka yango mokolo nyoso na zando ya bilanga, na ntalo ya 2$ na likei ya mabata ya sika. Motuya boni (na dollar) akozwaka mikolo nyoso na zando ya bilanga?\n"
+    },
+    "lug": {
+      "cla": {
+        "en": 0.15888865346780445,
+        "fr": 0.18069759189094114
+      },
+      "cla_en": 0.15888865346780445,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "Ansa eri",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.112,
+      "n": 250,
+      "n_no_answer": 20,
+      "example_prompt": "Roger alina emipiira gya ttena 5. Agula emikebe gy'emipiira gya ttena emirala 2. Buli mukebe gulimu emipiira gya ttena 3. Alina emipiira gya ttena emeka kati?\nRoger yatandika n'emipiira 5. Emikebe ebiri nga buli gumu gulimu emipiira gya ttena 3, gibeera emipiira gya ttena 6. 5 + 6 = 11. Ansa eri 11.\n\nEkisenge omufunibwa obuweereza bwa kompyuta kyalimu kompyuta mwenda. Kompyuta endala ttaano zaali ziteekebwamu buli lunaku, okuva ku Mmande okutuula Olwokuna. Kompyta mmeka eziri mu kisenge kino mu kaseera kano?\nWaliwo ennaku 4 okuva ku Mmande okutuuka ku Lwokuna. Kompyuta 5 zaateekebwangamu buli lunaku. Kino kitegeeza omugatte 4 * 5 =  20 kompyuta ze zaayongerwamu. Mu kusooka zaalimu kompyuta 9, so kati ziri 9 + 20 = 29 kompyuta. Ansa eri 29.\n\nLeah yalina kyokuleeti 32 ate nga muganda we ye yalina 42. Bwe baba nga baalyako 35, baasigazaawo kyokuleeti mmeka bombi omugatte?\nLeah yalina kyokuleeti 32 ne muganda we ng'alina 42. Ekyo kitegeeza nti okusooka baalina 32 + 42 = 74 kyokuleeti. Kyokuleeti 35 zaaliibwa. Ekitegeeza nti omugatte ogukyaliwo guli 74 - 35 = 39 kyokuleeti. Ansa eri 39.\n\nShawn alina ebyokuzannyisa bitaano. Ku Ssekukkulu, yafuna ebyokuzannyiza bibiri ng'ekimu kyamuweebwa maama we ate ekirala ne kimuweebwa taata we. Alina ebyokuzannyisa bimeka kati?\nYalina ebyokuzannyisa 5. N'afuna ebirala bibiri okua eri nnyina, ekitegeeza 5 + 2 =  7 ebyokuzannyisa. Oluvannyuma era n'afuna ebirala bibiri okuva eri kitaawe, noolwekyo omugatte alina 7 + 2 = 9. Ansa eri 9.\n\nMichael yalina emipiira gya ggoofu 58. Ku Lwokubiri, emipiira 23 ne gimubulako. Ku Lwokusatu, emirala 2 ne gyongera ne gimubulako. Yasigaza emipiira gya ggoofu emeka Olwokusatu we lwaggwerako?\nMicheal yatandika n'emipiira gya ggoofu 58 wabula 23 ne gimubulako. Noolwekyo alina 58 - 23 = 35. Oluannyuma n'era emirala 2 ne gimubulako, noolwekyo kati alina, 35 - 3 = 33. Ansa eri 33.\n\nOlivia alina $23. Yagula bbago ttaano nga buli emu ya $3. Asigazaawo ssente mmeka?\nBbago 5 nga buli emu ya $3, zirina kugula 5 * 3 = 15 ddoola. Olivia yalina $ 23 ku ntandikwa, kati alinawo 23 - 15 = 8 ddoola. Ansa eri 8.\n\nJason yalina switi z'obuti 20. Ezimu n'azimu n'aziwa Denny. Mu kaseera kano Jason alina switi 12. Switi z'obuti mmeka Jason ze yawa Denny?\nJason yatandika ne switi z'obuti 20, naye kati alinako 12 zokka, noolwekyo yawaako Denny 20-12 = 8 switi. Ansa eri 8.\n\nSinga ppaakingi ebeeramu emmotoka 3, emmotoka endala 2 ne zituuka, ppaakingi ebeeramu emmotoka mmeka?\nWaaliwo emmotoka 3 ku ntandikwa, endala 2 ne zituuka, noolwekyo kati walina okubaawo 3 + 2 = 5 emmotoka. Ansa eri 5.\n\nEmbaata za Janet zibiika amagi 16 buli lunaku. Alya amagi asatu buli lunaku ku kyenkya n'afumbisa amalala ana g'ateeka mu bukkeeki bwa muffin bw'akolera mikwano gye. Agasigadde agatunda mu katale k'abalimi n'abalunzi buli lunaku nga buli ggi alitunda $2. Afuna ssente mmeka buli lunaku mu katale k'abalimi n'abalunzi?\n"
+    },
+    "orm": {
+      "cla": {
+        "en": 0.13348096553194955,
+        "fr": 0.15344333202424112
+      },
+      "cla_en": 0.13348096553194955,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "Deebiin isaa",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.18,
+      "n": 250,
+      "n_no_answer": 18,
+      "example_prompt": "Rooger kubbaa teenisii 5 qaba. Kubbaa teenisii qaruuraa 2 dabalataan bita. Tokkoon tokkoon qaruuraa kubbaa teenisii 3 qaba. Amma kubbaa teenisii meeqa qaba?\nRooger kubbaa 5n jalqabe. Qaruuraa 2 kubbaa teenisii 3 tokkoon tokkoon isaanii kubbaa teenisii 6 dha. 5 + 6 = 11. Deebiin isaa 11 dha.\n\nKutaa sarvarii keessa kompiitaroonni sagal turan. Guyyaa guyyaan, Wiixataa hanga Kamisaatti kompiitaroonni shan dabalataan kaa'amaniiru. Amma kompiitara meeqatu kutaa sarvarii keessa jira?\nWiixataa hanga kamisaatti guyyaa 4tu jira. Guyyaatti kompiitara 5 dabalameera. Kana jechuun walumaa galatti kompiitara 4 * 5 = 20 itti dabalameera. Jalqaba irratti kompiitarri 9 waan tureef amma kompiitara 9 + 20 = 29 ta\u2019eera. Deebiin isaa 29 dha.\n\nLiyaan chokoleetii 32 obboleettiin ishee immoo 42 qabu ture. Yoo 35 nyaatan walumaa galatti meeqatu isaan hafe?\nLiyaan chokoleetii 32 obboleettiin Liiyaa ammoo 42. Kana jechuun jalqaba irratti chokoleetii 32 + 42 = 74 ture. 35 nyaatamaniiru. Kanaafuu walumaa galatti ammallee chokoleetii 74 - 35 = 39 qabu. Deebiin isaa 39 dha.\n\nShawaan meeshaalee taphaa shan qaba. Ayyaana Qilleedhaaf tokkoon tokkoon isaanii haadha fi abbaa isaa irraa meeshaalee taphaa lama argate. Amma meeshaalee taphaa meeqa qaba?\nMeeshaalee taphaa 5 qaba. Haadha irraa 2 argate, kanaaf sana booda meeshaalee taphaa 5 + 2 = 7 qaba. Sana booda abbaa irraa 2 dabalataa argate, kanaaf walumaa galatti meeshaalee taphaa 7 + 2 = 9 qaba. Deebiin isaa 9.\n\nMaayikeel kubbaa goolfii 58 qaba ture. Kibxata darbe kubbaa golfii 23 dhabe. Roobii ammoo 2 dabalataan mo'ame. Dhuma Roobii irratti kubbaa goolfii meeqa qaba ture?\nMaayikeel kubbaa goolfii 58n jalqabee 23 dhabe, kanaaf 58 - 23 = 35 qaba.Erga 2 dabalataan mo'amee booda amma kubbaa 35 - 2 = 33 qaba. Deebiin isaa 33 dha.\n\nOliiviyaan $23 qabdi. Bombolinoo shan tokkoon tokkoon isaanii $3n bitte. Maallaqa meeqatu isheef hafe?\nBombolinoowwan 5 tokkoon tokkoon isaanii $3n 5 * 3 = 15 dollars ta'uu qaba. Oliiviyaan jalqaba irratti doolaara 23 waan qabduuf amma doolaara 23 - 15 = 8tu ishee hafe. Deebiin isaa 8.\n\nJason lollipopsii 20 qaba ture. Deeniif lollipopsii tokko tokko kenne. Amma Jason lollipopsii 12 qaba. Jason lollipopsii meeqa Deeniif kenne?\nJason lollipopsii 20n jalqabe, amma garuu 12 qofa qaba, kanaaf Denny 20 - 12 = 8 lollipopsii kenne. Deebiin isaa 8.\n\nBakka dhaabbii konkolaataa keessa konkolaataan 3 yoo jiraatee konkolaataan 2 dabalataan yoo dhufe konkolaataa meeqatu buufata konkolaataa keessa jira?\nJalqaba irratti konkolaataa 3tu jira, 2 dabalataan ni dhufu, kanaaf amma konkolaataa 3 + 2 = 5 ta'uu qaba. Deebiin isaa 5.\n\nDaakiyyeewwan Jaaneet guyyaatti killee 16 buusu. Ganama ganama ciree sadii nyaatti, guyyaa guyyaan hiriyyoota isheef bixxillee afur waliin bilcheessiti. Kan hafe guyyaa guyyaan gabaa qonnaan bultootaa irratti killee daakiyyee haaraa tokkoof $2n gurgurti. Guyyaa guyyaan gabaa qonnaan bulaatti doolaara meeqa argatti?\n"
+    },
+    "sna": {
+      "cla": {
+        "en": 0.17642508176538346,
+        "fr": 0.2000055863690941
+      },
+      "cla_en": 0.17642508176538346,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.128,
+      "n": 250,
+      "n_no_answer": 21,
+      "example_prompt": "Roger ane mabhora etennis 5. Anotenga zvigaba 2 zvemabhora etennis. Gaba rimwe rine mabhora etennis matatu. Ave nemabhora mangani etennis iyezvino?\nRoger akatanga aine mabhora 5. Magaba 2 ane mabhora etennis 3 asanganiswa anenge ave 6 mabhora etennis. 5 + 6 = 11. Mhinduro kumubvunzo ndi 11.\n\nPaiva nemakombiyuta pfumbamwe muimba inochengeterwa makombiyuta emasaisai. Makombiyuta mashanu awedzerwa zuva nezuva, kubva musi weMuvhuro kusvika China. Makombiyuta mangani ave muchimba ichi?\nPane mazuva 4 kubva musi weMuvhuro kusvika China. 5 mak39.ombiyuta akawedzerwa zuva roga roga. Pamusanganiswa wezvose zvinoreva kuti 4 * 5 = 20 makombiyuta akawedzerwa. Paiva nemakombiyuta 9 pakutanga, ikozvino pava ne 9 + 20 = 29 makombiyuta. Mhinduro yemubvunzo ndi29.\n\nLeah aiva nemachocolate makumi matatu nemaviri uye munin'ina wake aiva nemakumi mana nemaviri. Kana vakadya makumi matatu nemashanu, vasara nezvikamu zvingani?\nLeah aiva nemachocolate 32 uye munin'ina waLeah aiva ne42. Zvinoreva kuti pakutanga pakanga pane32 + 42 = 74 machocolate. 35 akadyiwa. Saka pamusanganiswa wezvose vasarirwa ne74 - 35 = 39 machocolate. Mhinduro kumubvunzo ndi39.\n\nShawn anematoyi mashanu. PaKisimusi, akapihwa matoyi maviri kubva kuna amai nababa vake. Ave nematoyi mangani ikozvino?\nAne matoyi 5. Akapihwa 2 kubva kuna amai vake, akabva ava ne 5 + 2 = 7. Akabva apihwa mamwe 2 pamusoro kubva kuna baba vake, abatanidzwa ese ava ne 7 + 2 = 9 matoyi. Mhinduro ndi 9.\n\nMichael aiva nemabhora 58 egolf. Musi weChipiri, akarasa 23 mabhora egolf. Musi weChitatu, akarasa mamwe 2 pamusoro. Akasara aine mabhora mangani egolf pakapera musi weChitatu?\nMichael akatanga aine 58 mabhora egolf akarasikirwa 23, saka ave ne58- 28 = 35. Paakarasikirwa nemamwe 2 pamusoro, ave ne 35 - 2 = 33 mabhora parizvino. Mhinduro yemubvunzo ndi33.\n\nOlivia ane $23. Akatenga mabagel mashanu ne$3 rimwe. Asarirwa nemarii?\n5 mabagel achiita $3 rimwe anofanirwa kuita mutengo we 5 * 3 = 15 madhora. Olivia aiva ne$23 pakutanga, iyezvino ava ne 23 -15 = 8 madhora asara. Mhinduro yemubvunzo ndi8.\n\nJason aiva ne20 malollipops. Akapa Denny mamwe malollipop. Ikozvino Jason ave ne 12 malollipops. Jason akapa malollipop mangani kuna Denny?\nJasona akatanga aine 20 malollipop asi iyezvino ava ne 12 chete, saka akapa Denny 20 - 12 = 8 malollipop. Mhinduro yemubvunzo ndi8.\n\nKana pane motokari nhatu panzvimbo yekumisa mota mota uye dzimwe 2 dzosvika, mava nengani motokari muzvimbo inomiswa motokari.\nPane motokari 3 pakutanga, motokari 2 pamusoro dzinosvika, saka ikozvino panofanirwa kuva ne3 + 2 = 5 motokari. Mhinduro kumubvunzo ndi 5.\n\nMadhadha a Janet anokandira mazai 16 pa zuva. Mangwanani ega ega anodya matatu pakudya kwemangwanani ozobika mamuffins eshamwari dzake zuva regarega nemazai mana. Anozotengesa asara ku musika wevarimi zuva regarega achiita $2 pa zai redhadha. Anowana mari yemadhora mangani pazuva regarega kumusika wevarimi?\n"
+    },
+    "sot": {
+      "cla": {
+        "en": 0.20253486045132568,
+        "fr": 0.2356459255024177
+      },
+      "cla_en": 0.20253486045132568,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "Karabo ke",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.144,
+      "n": 250,
+      "n_no_answer": 25,
+      "example_prompt": "Roger o na le ditenese tse 5. O reka tse 2 tse ding. Kotikoti ka nngwe e na le ditenese tse 3. O na le ditenese tse kae?\nRoger o qadile ka dibolo tse 5. Makotikoti a 2 a ditenese a na le ditenese tse 6. 5+6. Karabo ke 11.\n\nHo ne ho n ale dikhomphutha tse robong ka ho phaposing ya server.  Dikhomphutha tse ding hloe hlano di ile tsa kenywa letsatsi le letsatsi ho tloha ka Mantaha ho isa ka Labohlalo. Ho se ho na le dikhomphutha tse kae ka phaposing ya server?\nHo na le matsatsi a 4 ho tloha Mantaha ho isa ho Labohlano. Dikhomphutha tse 5 di kentswe letsatsi le letsatsi. Ho bolela hore ho kene dikhomphutha tse 4*5= 20 ka kakaretso. Ho ne ho na le dikhomphutha tse 9 qalong, jwale ho se ho na le tse 9+20=29. Karabo ke 29.\n\nLeah o ne a na le ditjhokolete tse 32 mme ausi wa hae a na le tse 42. Ha ba ka ja tse 35, ba tlo sallwa ke tse kae?\nLeah o ne a na le ditjhokolete tse 32 ha ausi wa hae a na le tse 42. Ho na ho bolela hore ho ne ho na le ditjhokolete tse 32+42=74. Jwale ka kakaretso ba sa na le ditjhokolete tse 74-35=39. Karabo ke 39.\n\nShawn o na le dibapadiswa tse hlano. Ka Keresemese, o fumane dibapadiswa tse pedi, se seng se tswa ho mme wa hae, se seng ho ntate wa hae. O na le dibapadiswa tse kae jwale?\nO na le dibapadiswa tse 5. O fuwe tse 2 ke mme, jwale ka mora moo o na le dibapadiswa tse 5+2=7. Yza ba o fumana tse 2 tyse ding ho tswa ho ntate, Jwale ka kakaretso o na le diapadiswa tse 7+2=9. Karabo ke 9.\n\nMichael o ne a na le dibolo tsa kolofo tse 58. O lahlile dibolo tsa kolofo tse 23 ka Labobedi. Ka Laboraro a lahla tse ding tse pedi. O setse ka dibolo tsa kolofo tse kae ka Laboraro?\nMicheal o qadile ka dibolo tsa kolofo tse 58 ya ba o lahlehelwa ke tse 23, jwale o na le 58-23=35. Ka mora ho lahlehelwa ke tse 2 hape, o se a na le dibolo tse 35-2=33. Karabo ke 33.\n\nOlivia o ne a e na le R23. O rekile di-bagel tse hlano tse bitsang R3 ka nngwe. O setse ka bokae?\nDi-bargel tse 5 ka R3 ka nngwe di tlameha ho bitsa 5*3= diranta tse 15. Olivia o ne a na le R23 qalong, jwale o se a na le di-bargel tse 23-15=8. Karabo ke 8.\n\nJason o ne a na le di-lollipop tse 20. O fihle Danny di-lollipop tse ding. Jwale Jason o se a e na le di-lollipop tse 12. Jason o file Denny di-lollipop tse kae?\nJason o qadile ka dipompong tse 20, empa jwale o na le tse 12, ya ba o fa Denny dimpompong tse 20-8. Karabo ke 8.\n\nHaeba ho e na le dikoloi tse 3 sebakeng sa ho paka dikoloi, mme ho fihla dikoloi tse ding tse pedi, ke dikoloi tse kae sebakeng sa ho paka dikoloi?\nHo na le dikoloi tse 3 qalong, tse 2 di a fihla, jwale di tlameha ho be le dikoloi tse 3+2=5. Karabo ke 5.\n\nMatata a Janet a behela mahe a 16 ka letsatsi. O ja a mararo ka nako ya dijo tsa hoseng a nto bakela metswalle ya hae dimafini letsatsi le leng le le leng ka a mane. O rekisa a setseng mmarakeng wa polasi ka letsatsi ka R2 lehe le le leng le foreshe. O etsa bokae ka diranta letsatsi le letsatsi mmarakeng wa polasi?\n"
+    },
+    "twi": {
+      "cla": {
+        "en": 0.20287796797774363,
+        "fr": 0.20222916997305726
+      },
+      "cla_en": 0.20287796797774363,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "o y\u025b",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "reason_error": "cannot convert float infinity to integer"
+    },
+    "ewe": {
+      "cla": {
+        "en": 0.1307860395103843,
+        "fr": 0.1303202782584385
+      },
+      "cla_en": 0.1307860395103843,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "nye",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.056,
+      "n": 250,
+      "n_no_answer": 10,
+      "example_prompt": "Tenesi b\u0254luvi 5 le Roger si. Ega\u0192le b\u0254lua govi 2 siwo \u0192e \u0256e sia \u0256e me b\u0254luvi 3 le. b\u0254luvi nenie le Roger si fifia?\nB\u0254luvi 5 n\u0254 Roger si g\u0254medzedzea. b\u0254lugovi eve siwo me 3 le \u0256e sia \u0256e me le w\u0254 6. 5 + 6 = 11. \u014bu\u0256o\u0256oa nye 11\n\na\u0256a\u014bu\u0256em\u0254 asieke n\u0254 matsinix\u0254a me. wogade at\u0254\u0303 bubu x\u0254a me gbe sia gbe tso dzo\u0256a yi yawo\u0256a gbe. A\u0256a\u014bu\u0256em\u0254 nenie le matsinix\u0254a me fifia?\n\u014bkeke 4 ye tso dzo\u0256a yi yawo\u0256a. wots\u0254 a\u0256a\u014bu\u0256em\u0254 5 kpee gbe sia gbe. esia fia be 4 * 5 = a\u0256a\u014bu\u0256em\u0254 20 wohekpee. a\u0256a\u014bu\u0256em\u0254 9 ye n\u0254 anyi le g\u0254medzedzea. ekem fifia 9 + 20 = a\u0256a\u014bu\u0256em\u0254 29. \u014bu\u0256o\u0256oae nye 29\n\nkpetike 32 le Leah si eye 42 le n\u0254via si. Nenye be wo kple evea \u0256u kpetike 35 \u0256e, neni wogble \u0256ii maha\u0303?\nKpetike 32 n\u0254 Leah si eye en\u0254via ya \u0256o 42. Esia nye be le g\u0254medzedzea 32 + 42 = kpetike 74. Wo\u0256u 35 le e\u014bu. Ke esi sus\u0254 keke\u014b lae nye 74 - 35 = kpetike 39. \u014bu\u0256o\u0256oae nye 39\n\nFefenu at\u0254\u0303 le Shawn si. Le Blunya\u0263i la, evax\u0254 eve eve ts\u0254 t\u0254a kple n,oa gb\u0254. Fefenu nenie le esi fifia?\nFefenu 5 n\u0254 esi xoxo. ex\u0254 2 tso n\u0254a gb\u0254. ke le esia megbe la, ew\u0254 5+2= fefenu 7. emegbe egax\u0254 2 tso t\u0254a gb\u0254, ekem wokata\u0303 le 7 + 2 = fefenu 9. \u014bu\u0256o\u0256oae nye 9\n\nAti\u0192ob\u0254lu 58 n\u0254 Michael si. Ebu 23 le bla\u0256agbe. Le ku\u0256agbea, egabu 2 bubu. ke ati\u0192ob\u0254lu nenie sus\u0254 nae le ku\u0256agbe \u0192e nuwuwu?\nMichael dze eg\u0254me kple b\u0254lu 58 eye wo\u0300bu 23 le e\u014bu. Ekem ew\u0254 58-23 = 35. Emegbe egabu 2, ekem esi sus\u0254a nye 35-2 = b\u0254lu 33. \u014au\u0256o\u0256oa nye 33\n\n$23 le Olivia si. E\u0192le botok\u0254e at\u0254\u0303 eye \u0256e sia \u0256e nye $3. Ga nenie sus\u0254 nae ha\u0303?\nBotol\u0254e 5 \u0256e sia \u0256e $3 nye 5 * 3 = $15. $23 n\u0254 Olivia si le g\u0254medzedzea; ekem fifia esi sus\u0254 lae nye 23 - 15 = d\u0254la 8. \u014au\u0256o\u0256oae nye 8\n\nKpetike 20 n\u0254 Jason si. Ena \u0256ewo Denny. Esi sus\u0254 na Jason le 12. Ekem kpetike neni wo\u0300na Denny maha\u0303?\nJason dze eg\u0254me kple kpetike 20 eye fifia 12 koe sus\u0254 nae. Esi won\u0254 Denny nye 20 - 12 = kpetike 8. .nu\u0256o\u0256oa nye 8\n\nNenye be \u028bu 3 n\u0254 \u028buda\u0256i\u0192ea eye \u028bu 2 bubu gava \u0256o \u0256e, \u028bu nenie le eda\u0256i\u0192ea fifia?\nLe g\u0254medzedzea \u028bu 3 lii, 2 bubu gava. ekem fifa 3 + 2 = \u028bu 5. \u014au\u0256o\u0256oae nye 5\n\nJanet \u0192e kpakpaxe \u0256aa azi 16 gbe sia gbe. \u014bdi sia \u014bdi la, e\u0256ua et\u0254\u0303 le e\u014bu le \u014bdinu\u0256u\u0256u\u0263i eye wo\u0300gaza\u0303na ene bubu hemea muffin-keke na x\u0254\u0303awo. Edraa esiwo sus\u0254 la gbe sia gbe le k\u0254\u0192emesi la me, azi mumu \u0256e sia \u0256e $ 2 . Ho neni wokp\u0254na (le dollars nu) gbe sia gbe le k\u0254\u0192emesi la me?\n"
+    },
+    "wol": {
+      "cla": {
+        "en": 0.18704662251504026,
+        "fr": 0.1930869997407567
+      },
+      "cla_en": 0.18704662251504026,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.04,
+      "n": 250,
+      "n_no_answer": 7,
+      "example_prompt": "Roger amna 5i balu tenis. mu nj\u00ebndaat yeneen 2i boyetu balu tenis. boyet bu ne amna 3i balu tenis. \u00d1aata balu tenis la am l\u00e9egi?\nRoger 5i bal la t\u00e0mbalee. 2i buwaati  yuy def 3i bali tenis yu ne mi ngi m\u00e9ngoo ak 6i bali tenis. 5+6 = 11. Tontu li 11 la.\n\nAmoon na juroom \u00f1enti nosukaay ci n\u00e9egu jokkalante gi. juroomi nosukaay yeneen lanuy fa s\u00e0mp b\u00e9s bu jot  ci dig\u00e0nte,altine ba alxamis. \u00d1aata nosukaay moo \u00e0m jamono yi si n\u00e9egu jokkalanteey nosukaay yi?\nDef na 4i fan, li ko dalee altine ba alxames. Yokk nanu ci 5i ordinateur b\u00e9s bu ne. Loolu dafay firi ne 4 x 5 = 20 lan ci yokk. Ca ndoorte la, 9i ordinateur a fa nekkoon. L\u00e9egi nag, 9 + 20 = 29 ordinateurs. Tontu li mooy 39.\n\nL\u00e9a amoon na 32i sokola rakkam bu jig\u00e9en am 42. bu fekke ni da \u00f1oo lekk 32i yi. \u00d1aata xaajitu sokola moo leen dese?\nL\u00e9a amoon na 32 chocolat. Rakkam amoon na 42 chocolat. Loolu dafay firi ne ca nj\u00eblbeen lim bi 32 + 42 = 74 chocolats. 35 lanu ci lekk. Kon, l\u00e9pp -l\u00e9pp, dese na leen 74 - 35 = 39 chocolats. Tontu li 39 la.\n\nShawn amna juroomi fowukaay. Si b\u00e9ssub No\u00ebl bi mu jott \u00f1aari fowukaay si pappam ak \u00f1aar si yaayam. \u00d1aata fowukaay la \u00e0m l\u00e9egi?\nJot na 5i fowukaay. Ginnaaw bi, yaay ji may ko 2. Ginnaaw bi 5 + 2 = 7 fowukaay.. Ginnaaw bi p\u00e0ppam may ko yeneen 2. Kon l\u00e9pp-l\u00e9pp am na 7 + 2 = 9 fowukaay. Tontu li 9 la.\n\nMichael amoon na 58i balu golf. Talaata mu \u00f1akk 23i balu golf. \u00e0llarba mu \u00f1akkaat yeneen 2 yu tegu ci limu \u00f1\u00e0kkoon. \u00d1aata balu golf la amoon si nj\u00e9xitalu b\u00e9su \u00e0llarba bi?\nMichael 58 bali golf  la t\u00e0mbalee, \u00f1\u00e0kk na ci 23. L\u00e9egi limu li mu am mi ngi tollu ci 58- 23= 55. Ginaaw ba mu \u00f1\u00e0kkee yeneen 2 bal, l\u00e9egi am na 35 \u2013 2 = 33. Tontu li 33 la.\n\nOlivia amna 23$. Mu j\u00ebnd jutoomi bagels si nj\u00ebgu 3$ benn bu ne. \u00d1aata la dese si xaalis?\n5 bagels yuy jar 3i dolaar mi ngi m\u00e9ngoo ak 5 x 3 = 15 dolaar. Ca t\u00e0mbali ba Olivia amoon na 23 $. L\u00e9egi mi ngi ko dese 23 \u2013 15 = 8 dolaar. Tontu li 8 la.\n\nJason amoon na 20i t\u00e0ngal macc. Mu jox ay tangal macc Dany. Jason amna l\u00e9egi 12i tangal macc. \u00d1aata tangal macc la jox Dany?\nJason 20 sucettes la t\u00e0mbalee, waaye nag dese na lu \u00ebpp 12. L\u00e9egi joxe 20 \u2013 12 = 8 dolaar. tontu li 8 la.\n\nBu fekke ni fa nuy denc daamar yi amna 3i daamar, ba noppi yeneen 2i daamar  \u00f1\u00ebw,  \u00f1aata daamar \u00f1oo nekk sa fanuy denc daamar yi?\nCa ndoorte la 3 woto la yoroon, yeneen \u00f1aar agsi na\u00f1u. Kon l\u00e9egi xayma gi 3 + 2 = 5. Tontu li 5 la.\n\nkanaara janet yi da nuy nen b\u00e9s bu jott 16 nen. suba su ne \u00f1u lekk si \u00f1ett si nd\u00e9eki te j\u00ebfandikoo yeneen \u00f1ent  ngir defaral seeni xarit ay muffin.  li si des, mu siy jaay b\u00e9s bu jott sa jabba yar katu njanaw yi si nj\u00ebgu 2 \u0586 benn nenu kanara bu bees. \u00d1aata (si dollars) lay am b\u00e9s bu jott sa jabba jaay katu njanaaw yi?\n"
+    },
+    "xho": {
+      "cla": {
+        "en": 0.21918293330159422,
+        "fr": 0.25194969325897976
+      },
+      "cla_en": 0.21918293330159422,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.008,
+      "n": 250,
+      "n_no_answer": 33,
+      "example_prompt": "URoger uneebhola zentenetya ezi-5. Uthenga iitoti ezi-2 ngaphezulu zeebhola zentenetya. Itoti nganye ineebhola zentenetya ezi-3. Zingaphi iibhola zentenetya anazo ngoku?\nURoger waqala ngeebhola ezi-5. Iitoti ezi-2 zeebhola zentenetya ezi-3 inye ziibhola zentenetya ezi-6. 5 + 6 = 11. Impendulo ngu-11\n\nKwakukho iikhompyutha ezilithoba kwigumbi le-server. Kwafakelwa ezinye iikhompyutha ezintlanu ngosuku, ukususela ngoMvulo ukuya kutsho ngoLwesine. Zingaphi iikhomputha ngoku ezikwigumbi le-server?\nKukho iintsuku ezi-4 ukusuka ngoMvulo ukuya kuLwesine. Zi-5 iikhompyutha ezongeziweyo ngosuku ngalunye. Oko kuthetha ukuba zizonke 4 * 5 = 20 iikhompyutha ezongeziweyo. Kwakukho iikhompyutha ezili-9 ekuqaleni, ngoko ngoku kukho 9 + 20 = 29 iikhompyutha. Impendulo ngu 29.\n\nULeah wayeneetshokolethi ezingama-32 yena udade wakha wayena-42. Ukuba batye ama-35, mangaphi amaqhekeza abawashiye nawo?\nULeah wayeneetshokholethi ezingama-32 aze udade ka-Leah enama-42. Oko kuthetha ukuba ekuqaleni kwakukho 32 + 42 = 74 iitshokolethi. Ezi-35 sele zityiwe. Ngoko ke bebonke basenayo i74 - 35 = 39 yetshokolethi. Impendulo ngu 39.\n\nUShawn uneethoyi ezintlanu. NgeKrisimesi, wafumana izinto zokudlala ezimbini nganye kumama wakhe nakutata wakhe. Zingaphi iithoyi anazo ngoku?\nUneethoyi ezi-5. Wafumana ezi-2 kumama,  emva koko uno-5 + 2 = 7 izinto zokudlala. Emva koko wafumana ezi-2 ngaphezulu kutata, ngoko ke xa ewonke une-7 + 2 = 9 izinto zokudlala. Impendulo ngu9.\n\nUMichael wayeneebhola zegalufa ezingama-58. NgoLwesibini, uphulukene neebhola zegalufa ezingama-23. NgoLwesithathu, waphulukana nezinye ezi-2. Zingaphi iibhola zegalufa ebenazo ekupheleni kwangoLwesithathu?\nUMichael uqale ngeebhola zegalufa ezingama-58 kwaye waphulukana no-23, ngoko ke uno-58 - 23 = 35. Emva kokuba ephulukene neebhola ezi-2 ngaphezulu, uno-35 - 2 = 33 iibhola ngoku. Impendulo ngu 33.\n\nUOlivia une-$23. Wathenga ii-bagels ezintlanu nge-$3 inye. Ushiyekelwe yimalini?\nIi-bagels ezi-5 nge-$3 nganye kufuneka ibize i-5 * 3 = i-15 yeedola. U-Olivia wayene-$23 ekuqaleni, ngoko ngoku une-23 - 15 = i-8 yeedola ezishiyekileyo. Impendulo ngu-8.\n\nUJason wayenezitoki eziyi-20. Wanika uDenny ezinye izitoki. Ngoku uJason unezitoki ezili-12. Zingaphi izitoki azinika uDenny uJason?\nUJason waqala ngezitoki ezingama-20, kodwa ngoku une-12 kuphela, ngoko wanika uDenny 20 - 12 = 8 yezitoki. Impendulo ngu-8.\n\nUkuba kukho iimoto ezi-3 kwindawo yokupaka kwaye iimoto ezi-2 ngaphezulu zifike, zingaphi iimoto ezikwindawo yokupaka?\nKukho iimoto ezi-3 ekuqaleni, ezi-2 ngaphezulu zifikile, ngoku kufuneka kubekho iimoto ezi-3 + 2 = 5. Impendulo ngu-5.\n\nAmadada kaJanet abeka amaqanda ali-16 ngosuku. Utya amathathu kwisidlo sakusasa rhoqo ngentseni kwaye ubhakela abahlobo bakhe iimufins yonke imihla. Uthengisa intsalela kwimarike yamafama yonke imihla nge-$2 ngeqanda ngalinye ledada. Ingaba wenza malini ngeedola yonke imihla kwimarike yamafama?\n"
+    },
+    "yor": {
+      "cla": {
+        "en": 0.15611511311487763,
+        "fr": 0.180836422786845
+      },
+      "cla_en": 0.15611511311487763,
+      "format": {
+        "q_label": "\u00ccb\u00e9\u00e8r\u00e8:",
+        "q_sep": " ",
+        "a_label": "\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9:",
+        "a_sep": " ",
+        "answer_phrase": "\u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.148,
+      "n": 250,
+      "n_no_answer": 18,
+      "example_prompt": "\u00ccb\u00e9\u00e8r\u00e8: Roger n\u00ed b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1faj\u1ecd\u0300 5. \u00d3 ra agolo b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1faj\u1ecd\u0300gb\u00e1 2 k\u00fan-un. Agolo k\u1ecd\u0300\u1ecd\u0300kan n\u00ed b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1faj\u1ecd\u0300gb\u00e1 3. B\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1faj\u1ecd\u0300gb\u00e1 m\u00e9l\u00f2\u00f3 ni \u00f3 n\u00ed b\u00e1y\u00ec\u00ed?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: Roger b\u1eb9\u0300r\u1eb9\u0300 p\u1eb9\u0300l\u00fa b\u1ecd\u0301\u1ecd\u0301l\u00f9 5. Agolo 2 b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1faj\u1ecd\u0300gb\u00e1 k\u1ecd\u0300\u1ecd\u0300kan 3 j\u1eb9\u0301 b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1faj\u1ecd\u0300gb\u00e1 6. 5 + 6 = 11. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 11.\n\n\u00ccb\u00e9\u00e8r\u00e8: K\u1ecd\u0300mp\u00fat\u00e0 m\u1eb9\u0301s\u00e0n-\u00e1n ni \u00f3 w\u00e0 n\u00ed y\u00e0r\u00e1 oj\u00fa \u00f2p\u00f3 ay\u00e9luj\u00e1ra. W\u1ecd\u0301n \u1e63e \u00e0t\u00f2p\u1ecd k\u1ecd\u0300mp\u00fat\u00e0 m\u00e1r\u00f9n-\u00fan s\u00ed i n\u00ed \u1ecdj\u1ecd\u0301 k\u1ecd\u0300\u1ecd\u0300kan, l\u00e1ti \u1ecdj\u1ecd\u0301 Aj\u00e9 s\u00ed \u1ecdj\u1ecd\u0301 \u00ccb\u1ecd. K\u1ecd\u0300mp\u00fat\u00e0 m\u00e9l\u00f2\u00f3 ni \u00f3 w\u00e0 n\u00ed y\u00e0r\u00e1 oj\u00fa \u00f2p\u00f3 ay\u00e9luj\u00e1ra n\u00e1\u00e0 b\u00e1y\u00ec\u00ed?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: \u1eccj\u1ecd\u0301 m\u1eb9\u0301rin l\u00f3 w\u00e0 l\u00e1\u00e0rin \u1ecdj\u1ecd\u0301 Aj\u00e9 s\u00ed \u1ecdj\u1ecd\u0301 \u00ccb\u1ecd. K\u1ecd\u0300mp\u00fat\u00e0 5 ni w\u1ecd\u0301n fi k\u00fan-un l\u1ecd\u0301j\u1ecd\u0301 k\u1ecd\u0300\u1ecd\u0300kan. \u00ccy\u1eb9n t\u00fanm\u1ecd\u0300 s\u00ed w\u00ed p\u00e9 n\u00ed \u00e0pap\u1ecd\u0300 k\u1ecd\u0300mp\u00fat\u00e0 4 * 5 = 20 ni w\u1ecd\u0301n fi k\u00fan-un. K\u1ecd\u0300mp\u00fat\u00e0 9 ni \u00f3 w\u00e0 n\u00edb\u1eb9\u0300 n\u00ed \u00ecb\u1eb9\u0300r\u1eb9\u0300, tor\u00ed n\u00e1\u00e0 b\u00e1y\u00ec\u00ed k\u1ecd\u0300mp\u00fat\u00e0 9 + 20 = 29 ni \u00f3 w\u00e0. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 29.\n\n\u00ccb\u00e9\u00e8r\u00e8: Leah n\u00ed \u1e63okol\u00e9t\u00ec 32 b\u1eb9\u0301\u1eb9\u0300 s\u00ec ni ar\u00e1b\u00ecnrin r\u1eb9\u0300 s\u00ec n\u00ed 42. T\u00ed w\u1ecd\u0301n b\u00e1 j\u1eb9 35, \u1eb9y\u1ecd m\u00e9l\u00f2\u00f3 ni w\u1ecd\u0301n n\u00ed n\u00edl\u1eb9\u0300 l\u00e1pap\u1ecd\u0300?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: Leah n\u00ed \u1e63okol\u00e9t\u00ec 32 b\u1eb9\u0301\u1eb9\u0300 s\u00ec ni ar\u00e1b\u00ecnrin Leah n\u00ed 42. \u00ccy\u1eb9n t\u00fanm\u1ecd\u0300 s\u00ed w\u00ed p\u00e9 \u1e63okol\u00e9t\u00ec 32 + 42= 74 l\u00f3 w\u00e0 l\u00e1til\u1eb9\u0300w\u00e1. 35 ti di j\u00edj\u1eb9. Tor\u00ed n\u00e1\u00e0 n\u00ed \u00e0pap\u1ecd\u0300 w\u1ecd\u0301n \u1e63\u00ec n\u00ed \u1e63okol\u00e9t\u00ec 74 - 35 = 39. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 9.\n\n\u00ccb\u00e9\u00e8r\u00e8: Shawn n\u00ed ohun \u00ec\u1e63er\u00e9 m\u00e1r\u00f9n-\u00fan. F\u00fan \u1ecdd\u00fan k\u00e9r\u00e9s\u00ecmes\u00ec, \u00f3 gba ohun \u00ec\u1e63er\u00e9 m\u00e9j\u00ec \u1ecd\u0300t\u1ecd\u0300\u1ecd\u0300t\u1ecd\u0300 n\u00ed \u1ecdw\u1ecd\u0301 \u00ecy\u00e1 \u00e0ti b\u00e0b\u00e1 r\u1eb9\u0300. Ohun \u00ec\u1e63er\u00e9 m\u00e9l\u00f2\u00f3 ni \u00f3 n\u00ed b\u00e1y\u00ec\u00ed?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: \u00d3 n\u00ed ohun \u00ec\u1e63er\u00e9 5. \u00d3 gba m\u00e9j\u00ec l\u00e1ti \u1ecd\u0300d\u1ecd\u0300 \u00ecya r\u1eb9\u0300, tor\u00ed n\u00e1\u00e0 l\u1eb9\u0301y\u00ecn \u00ecy\u1eb9n \u00f3 n\u00ed ohun \u00ec\u1e63er\u00e9 5 + 2 = 7. L\u1eb9\u0301y\u00ecn n\u00e1\u00e0 \u00f3 gba 2 m\u00edr\u00e0n l\u00e1ti \u1ecd\u0300d\u1ecd b\u00e0b\u00e1, n\u00ed \u00e0pap\u1ecd\u0300 \u00f3 n\u00ed ohun \u00ec\u1e63er\u00e9 7 + 2 = 9. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 9.\n\n\u00ccb\u00e9\u00e8r\u00e8: Michael n\u00ed b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1figigb\u00e1 s\u00edn\u00fa ih\u00f2. N\u00ed \u1ecdj\u1ecd\u0301 \u00cc\u1e63\u1eb9\u0301g\u00f9n, \u00f3 s\u1ecd b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1figigb\u00e1 s\u00edn\u00fa ih\u00f2 23 n\u00f9. N\u00ed \u1ecdj\u1ecd\u0301 \u00ccr\u00fa, \u00f3 s\u1ecd m\u00e9j\u00ec 2 n\u00f9 s\u00ed i. B\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1figigb\u00e1 s\u00edn\u00fa ih\u00f2 m\u00e9l\u00f2\u00f3 ni \u00f3 k\u00f9 n\u00edgb\u00e0 t\u00ed \u1ecdj\u1ecd\u0301 \u00ccr\u00fa y\u00f3\u00f2 fi par\u00ed?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: Michael b\u1eb9\u0300r\u1eb9\u0300 p\u1eb9\u0300l\u00fa b\u1ecd\u0301\u1ecd\u0301l\u00f9 al\u00e1figigb\u00e1 s\u00edn\u00fa ih\u00f2 58 \u00f3 s\u00ec p\u00e0d\u00e1n\u00f9 23, tor\u00ed n\u00e1\u00e0 \u00f3 n\u00ed 58 - 23 = 35. L\u1eb9\u0301y\u00ecn t\u00ed \u00f3 p\u00e0d\u00e1n\u00f9 2 si, \u00f3 n\u00ed b\u1ecd\u0301\u1ecd\u0301l\u00f9 35 - 2 = 33 b\u00e1y\u00ec\u00ed. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 33.\n\n\u00ccb\u00e9\u00e8r\u00e8: Olivia n\u00ed $23. \u00d3 ra \u1eb9\u0300gba \u1ecdw\u1ecd\u0301 m\u00e1r\u00f9n-\u00fan n\u00ed $3 f\u00fan \u00eck\u1ecd\u0300\u1ecd\u0300kan. \u00c8l\u00f3 ni \u00f3 \u1e63\u1eb9\u0301k\u00f9 n\u00ed \u1ecdw\u1ecd\u0301 r\u1eb9\u0300?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: \u1eb8\u0300gb\u00e0 \u1ecdw\u1ecd\u0301 5 n\u00ed $3 f\u00fan \u00eck\u1ecd\u0300\u1ecd\u0300kan m\u00e1a j\u1eb9\u0301 5 * 3 = 15 d\u1ecd\u0301l\u00e0 n\u00edye. Olivia n\u00ed $23 n\u00ed \u00ecb\u1eb9\u0300r\u1eb9\u0300, b\u00e1y\u00ec\u00ed 23 - 15 = 8 l\u00f3 n\u00ed t\u00ed \u00f3 k\u00f9. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 8.\n\n\u00ccb\u00e9\u00e8r\u00e8: Jason n\u00ed p\u1ecd\u0301ngil\u00e1 20. \u00d3 f\u00fan Denny n\u00ed p\u1ecd\u0301ngil\u00e1 d\u00ed\u1eb9\u0300. N\u00ed b\u00e1y\u00ec\u00ed Jason n\u00ed p\u1ecd\u0301ngil\u00e1 12. P\u1ecd\u0301ngil\u00e1 m\u00e9l\u00f2\u00f3 ni Jason f\u00fan Denny?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: Jason b\u1eb9\u0300r\u1eb9\u0300 p\u1eb9\u0300l\u00fa p\u1ecd\u0301ngil\u00e1 20, \u1e63\u00f9gb\u1ecd\u0301n b\u00e1y\u00ec\u00ed \u00f3 n\u00ed 12 n\u00eckan, tor\u00ed n\u00e1\u00e0 \u00f3 f\u00fan Denny n\u00ed p\u1ecd\u0301ngil\u00e1 20 - 12 = 8. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 8.\n\n\u00ccb\u00e9\u00e8r\u00e8: N\u00ed \u1ecdk\u1ecd\u0300 ay\u1ecd\u0301k\u1eb9\u0301l\u1eb9\u0301 3 b\u00e1 w\u00e0 n\u00ed \u00e0\u00e0y\u00e8 \u00ecgb\u1ecd\u0301k\u1ecd\u0300s\u00ed t\u00ed \u1ecdk\u1ecd\u0300 ay\u1ecd\u0301k\u1eb9\u0301l\u1eb9\u0301 2 m\u00edr\u00e0n t\u00fan d\u00e9, \u1ecdk\u1ecd\u0300 ay\u1ecd\u0301k\u1eb9\u0301l\u1eb9\u0301 m\u00e9l\u00f2\u00f3 ni \u00f3 w\u00e0 n\u00ed \u00e0\u00e0y\u00e8 \u00ecgb\u1ecd\u0301k\u1ecd\u0300s\u00ed n\u00e1\u00e0?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9: \u1ecck\u1ecd\u0300 ay\u1ecd\u0301k\u1eb9\u0301l\u1eb9\u0301 3 l\u00f3 w\u00e0 n\u00edb\u1eb9\u0300 l\u00e1ti \u00ecb\u1eb9\u0300r\u1eb9\u0300, 2 m\u00edr\u00e0n t\u00fan d\u00e9, n\u00ed b\u00e1y\u00ec\u00ed \u1ecdk\u1ecd\u0300 ay\u1ecd\u0301k\u1eb9\u0301l\u1eb9\u0301 3 + 2 = 5 l\u00f3 y\u1eb9 k\u00f3 w\u00e0 n\u00edb\u1eb9\u0300. \u00ccd\u00e1h\u00f9n n\u00e1\u00e0 ni 5.\n\n\u00ccb\u00e9\u00e8r\u00e8: \u00c0w\u1ecdn p\u1eb9\u0301p\u1eb9\u0301y\u1eb9 Janet m\u00e1a \u0144 y\u00e9 \u1eb9yin 16 l\u1ecd\u0301j\u1ecd\u0301 kan. \u00d3 m\u00e1a \u0144 j\u1eb9 m\u1eb9\u0301ta f\u00fan o\u00fanj\u1eb9 \u00e0\u00e1r\u1ecd\u0300 l\u00e1r\u00e0\u00e1r\u1ecd\u0300 \u00f3 s\u00ec m\u00e1a \u0144 d\u00edn \u00e0k\u00e0r\u00e0 \u00f2y\u00ecnb\u00f3 f\u00fan \u00e0w\u1ecdn \u1ecd\u0300r\u1eb9\u0301 r\u1eb9\u0300 l\u00f3jooj\u00fam\u00f3 p\u1eb9\u0300l\u00fa m\u1eb9\u0301rin. \u00d3 m\u00e1a \u0144 ta \u00e8y\u00ed t\u00f3 k\u00f9 n\u00ed \u1ecdj\u00e0 \u00e0gb\u1eb9\u0300 l\u00f3jooj\u00fam\u00f3 f\u00fan $2 f\u00fan \u1eb9yin p\u1eb9\u0301p\u1eb9\u0301y\u1eb9 o\u00f2j\u1ecd\u0301. \u00c8l\u00f3 l\u00f3 \u0144 pa n\u00ed d\u1ecd\u0301l\u00e0 l\u00f3jooj\u00fam\u1ecd\u0301 n\u00ed \u1ecdj\u00e0 \u00e0gb\u1eb9\u0300?\n\u00ccd\u00e1h\u00f9n l\u1eb9\u0301s\u1eb9s\u1eb9:"
+    },
+    "zul": {
+      "cla": {
+        "en": 0.20882947800676765,
+        "fr": 0.24094897705396642
+      },
+      "cla_en": 0.20882947800676765,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "Impendulo ithi",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.12,
+      "n": 250,
+      "n_no_answer": 17,
+      "example_prompt": "URoger unamabhola ethenisi ama-5. Uthenga amanye amathini ama-2 amabhola ethenisi. Ikani ngalinye linamabhola ethenisi ama-3. Mangaki amabhola ethenisi anawo manje?\nURoger uqale ngamabhola ama-5. Amathini ama-2 wamabhola ethenisi ama-3 ngalinye linamabhola ethenisi ayi-6. 5 + 6 = 11. Impendulo ithi 11.\n\nKwakukhona amakhompyutha ayisishiyagalolunye ekamelweni leseva. Kwafakwa amanye amakhompyutha amahlanu nsuku zonke, kusukela ngoMsombuluko kuya kuLwesine. Mangaki amakhompyutha manje asegumbini leseva?\nKunezinsuku ezi-4 kusukela ngoMsombuluko kuya kuLwesine. Amakhompyutha angu-5 ayengezwa usuku ngalunye. Lokho kusho ukuthi esewonke amakhompyutha angu-4 * 5 = 20 angeziwe. Kwakukhona amakhompyutha angu-9 ekuqaleni, ngakho manje kukhona 9 + 20 = 29 amakhompyutha. Impendulo ithi 29.\n\nU-Leah wayenoshokholethi abangama-32 kanti udadewabo enama-42. Uma bedle ama-35, basale nezingcezu ezingaki sezizonke?\nULeah wayenoshokoledi abangama-32 kanti udadewabo kaLeah enama-42. Lokho kusho ukuthi ekuqaleni kwakukhona 32 + 42 = 74 oshokoledi. 35 adliwe. Ngakho sebebonke basenawo ama-74 - 35 = 39 oshokoledi. Impendulo ithi 39.\n\nUShawn unamathoyizi amahlanu. NgoKhisimusi, wathola amathoyizi amabili lilinye kumama wakhe nakuyise. Unamathoyizi amangaki manje?\nUnamathoyizi ayi-5. Uthole oku-2 kumama, ngakho-ke ngemuva kwalokho uba namathoyizi angu-5 + 2 = 7. Wabe esethola angu-2 ngaphezulu kubaba, ngakho esewonke unamathoyizi angu-7 + 2 = 9. Impendulo ithi 9.\n\nUMichael wayenamabhola egalufu angama-58. NgoLwesibili, ulahlekelwe amabhola egalufu angama-23. NgoLwesithathu, ulahlekelwe abanye abangu-2. Mangaki amabhola egalofu abenawo ekupheleni kwangoLwesithathu?\nUMichael waqala ngamabhola egalufu angama-58 futhi walahlekelwa angama-23, ngakho-ke unamabhola angu-58 - 23 = 35. Ngemva kokuhlulwa amanye ama-2, usenamabhola angu-35 - 2 = 33 manje. Impendulo ithi 33.\n\nU-Olivia une-$23. Wathenga amabheji amahlanu ngo-$3 lilinye. Ingakanani imali asele nayo?\nAmabheji angu-5 nge-$3 lilinye kufanele libize 5 * 3 = 15 dollars. U-Olivia wayene-$23 ekuqaleni, ngakho manje usena-23 - 15 = 8 amadola asele. Impendulo ithi 8.\n\nUJason wayenama-lollipop angama-20. Wanikeza uDenny amaloliphu. Manje uJason unama-lollipop angu-12. Mangaki amaloliphu uJason awanika uDenny?\nUJason waqala ngamaloliphu angama-20, kodwa manje usena-12 kuphela, ngakho wanika uDenny ama-20 - 12 = 8 amaloliphu. Impendulo ithi 8.\n\nUma kunezimoto ezi-3 endaweni yokupaka kanye nezinye izimoto ezi-2 zifika, zingaki izimoto ezisendaweni yokupaka?\nKukhona izimoto ezi-3 ekuqaleni, ezifika ezi-2 ngaphezulu, ngakho-ke kufanele kube nezimoto ezi-3 + 2 = 5. Impendulo ithi 5.\n\nAmadada kaJanet azalela amaqanda angu 16 ngosuku. Udla amathathu ngosuku njalo ekuseni bese ebhaka amamafini enzela abangani bakhe zonke izinsuku ngamane. Udayisa asele emakethe yamafama zonke izinsuku ngo $2 ngeqanda elikahle ledada.Imalini ngamadola ayenzayo ngosuku emakethe yamafama?\n"
+    }
+  },
+  "src_en_vs_accuracy_pearson": 0.9209483009873993,
+  "src_en_vs_accuracy_spearman": 0.25901405099031444,
+  "n_langs_scored": 16,
+  "partial_spearman_en_controlling_resource": {
+    "n": 16,
+    "r": 0.09022564459001726,
+    "ci_low": -0.45968905331838467,
+    "ci_high": 0.6296386847990025,
+    "n_boot": 5000
+  },
+  "partial_resource_langs": [
+    "fr",
+    "amh",
+    "swa",
+    "hau",
+    "ibo",
+    "kin",
+    "lin",
+    "lug",
+    "orm",
+    "sna",
+    "sot",
+    "ewe",
+    "wol",
+    "xho",
+    "yor",
+    "zul"
+  ]
+}

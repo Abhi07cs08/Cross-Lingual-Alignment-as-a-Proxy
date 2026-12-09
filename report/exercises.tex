@@ -1,0 +1,73 @@
+\clearpage
+\section*{Supplement: Publication 101 exercises}
+\addcontentsline{toc}{section}{Supplement: Publication 101 exercises}
+\noindent Answers to the exercise questions of each section of the Publication 101 slides, applied to this project.
+
+\subsection*{1. Why do we write up our work in a final report or publication?}
+Writing is how the work becomes checkable. Once every number in this project had to sit in a table with a confidence interval and a source file, weak points became visible: the report is the specification the code has to satisfy. It is also the document the team discusses, the plan for next term, and the only part of the work that outlives the cluster jobs.
+
+\subsection*{2. What steps, sections or activities go into the first draft? Which venue?}
+I wrote the research questions first, then the figures and tables, then the results paragraphs around them, then methods, discussion, introduction and abstract, in that order. Activities: outline, freewrite on the data, build each figure before writing its paragraph, reverse-outline the draft, then get feedback. Venue: an ACL Rolling Review venue (ACL, EMNLP or NAACL, main or Findings), with the Multilingual Representation Learning workshop as a fallback; the multi-model results next term decide which.
+
+\subsection*{3. Freewriting on the data (five minutes)}
+Translation is the clean result: the better a language is aligned with English, the better the model translates out of it, even among languages with the same amount of data. Reasoning is different. Every well-aligned language reasons almost as well as English, the middle languages drop off, and the African languages all sit low regardless of small differences in alignment. So alignment tells you whether a model can reason in a language, but not how well it reasons among languages it handles poorly. What I learned from writing this: the reasoning story is about a threshold, not a straight line, and the next experiments should test the regions where the current data is flat.
+
+\subsection*{4. Research question and outline}
+Question: does a label-free measure of cross-lingual alignment predict how well a model generates in a language, for translation and for reasoning, beyond the language's resource level? Outline: (1) introduction and research questions; (2) related work; (3) alignment measure and tasks; (4) setup and validation; (5) results ordered by importance: translation beyond resource level, reasoning across languages, the tiered shape, the pivot result; (6) discussion; (7) limitations as future work; (8) conclusion.
+
+\subsection*{5. Important elements of an introduction (point form)}
+\emph{Contribution:} alignment is a label-free proxy for translation and reasoning quality, and part of its signal is independent of resource level. \emph{Problem:} multilingual evaluation needs labelled data that low-resource languages lack. \emph{Evaluation:} correlation and resource-controlled partial correlation over 27 translation languages and 25 reasoning languages.
+\emph{Task:} predict per-language performance without labels. \emph{State of the art:} MEXA and ``Is English Enough?'' relate alignment to understanding and translation. \emph{Flaw:} no chain-of-thought reasoning, no control for resource level, English assumed to be the anchor. \emph{Solution:} the same validated measure applied to reasoning, with a rank partial correlation and five pivots. \emph{Proof:} Findings 1 to 4.
+
+\subsection*{6. Backward schedule to the final report}
+\begin{tabular}{p{0.2\textwidth}p{0.72\textwidth}}
+9 Dec 2026 & Fall report submitted. \\
+11 to 17 Jan & Accept gated model terms; cache \textsc{gemma-3-12b} and \textsc{Ministral} on the cluster. \\
+18 to 31 Jan & MGSM and AfriMGSM on both models and on smaller \textsc{Qwen3} models. \\
+1 to 14 Feb & Harder multilingual mathematics set and XCOPA. \\
+15 to 28 Feb & Cultural or moral reasoning benchmark. \\
+1 to 14 Mar & Methods and results drafted; feedback from the team. \\
+15 to 31 Mar & Discussion, introduction, abstract; supervisor feedback (one to two weeks). \\
+April & Revision and response to comments; final report. \\
+\end{tabular}
+
+\noindent Risks: I am away from 23 December to 10 January, so nothing can be launched or debugged in that window; gated models can take days to approve, so the requests go in before the break; cluster queues lengthen near deadlines, so every job is sized to under eight hours and writes results incrementally. Extra time is reserved in February, where the new benchmarks may need format work of the kind the reasoning evaluation needed this term.
+
+\subsection*{7. What is the purpose of the Methods section?}
+To let a reader judge whether the conclusions follow, and to let them repeat the work. For this project that means the exact alignment measure (pooling, correlation, layer choice), the exact prompts and answer extraction, the statistics, and where every result file lives. A good methods section here states that prompts are truncated from the left and that the answer is read after the native answer phrase; a bad one would say ``we evaluated MGSM'' and leave those choices, which change the numbers, unstated.
+
+\subsection*{8. Methods activity: explain and implement}
+\emph{Methods used:} average neuron-wise correlation (Del and Fishel), position-weighted mean pooling (Muennighoff), and the layer choice and translation set-up of Al Ali et al.; MGSM (Shi et al.) and AfriMGSM (Adelani et al.) for reasoning; Spearman partial correlation with bootstrap intervals for the analysis. \emph{Language and platform:} Python with PyTorch and Hugging Face Transformers on A100 GPUs at the Digital Research Alliance of Canada, under SLURM. Running on the national cluster made 14-billion-parameter models and full benchmarks feasible, at the cost of queue time and an offline cache.
+\emph{Implementation:} written from the published definitions and checked against the reference code. \emph{Optimisations:} alignment representations of the pivots are computed once and reused; generation stops at the first blank line instead of running to the token limit, which cut reasoning time several-fold; a batch that runs out of GPU memory splits itself and retries. \emph{Testing:} the measure was validated by reproducing the published English-pivot range on translation before it was used on reasoning; every generation is saved so accuracy can be recomputed and spot-checked without a GPU. \emph{Inputs:} FLORES-200 because it is the standard parallel corpus with all 42 languages; MGSM and AfriMGSM because together they give 25 languages with identical problems.
+
+\subsection*{9. What is the purpose of the Results section?}
+To report what was found, in order of importance, with the numbers and their uncertainty, so that the reader can see the answer to each research question before reading any interpretation.
+
+\subsection*{10. Results activity}
+\emph{What did I learn?} Alignment predicts translation quality beyond resource level, and it predicts whether a model can reason in a language. \emph{Was the hypothesis confirmed?} For translation, yes. For reasoning, yes across languages, with a weaker resource-controlled effect, and with a tiered rather than linear shape. \emph{Expected?} I expected a straight line for reasoning; the plateau above an alignment of 0.6 was not expected. \emph{Anomalies:} high-alignment languages are bunched near English, which I attribute to MGSM being easy for a 14B model; a harder benchmark and smaller models next term test that. \emph{Compared to past work:} the English-pivot correlation matches Al Ali et al.; the reasoning shape matches Ravisankar et al.'s view that alignment is necessary but not sufficient. \emph{Objections and responses:} ``it is just resource level'' is answered by the partial correlations; ``it depends on English'' is answered by the pivot analysis; ``one model'' is answered by next term's replication.
+
+\subsection*{11. What types of figures, graphs and tables could I create?}
+A process diagram with every equation (Figure 2); a box plot of alignment by resource class and partial-regression scatter plots (Figure 1); a scatter plot with error bars showing the tiers (Figure 3); a heat map with a dendrogram and bootstrap box plots for the pivots (Figure 4); booktabs tables for the principal estimates, robustness, pivots and per-language data. No bar or pie charts.
+
+\subsection*{12. Figure and table critique}
+Every figure is grayscale and readable when printed, starts its scales at zero where a scale has a natural zero, carries no decoration, and marks its key point directly: the dashed ellipse and arrow in Figure 3, the bracket in Figure 4. Tables follow the guide's ``better'' examples: few horizontal rules, no vertical rules, aligned numbers, uncertainty next to every estimate and a caption that can be read on its own.
+
+\subsection*{13. How is the Discussion different from the Results and the Conclusion?}
+Results say what was found. Discussion says what it means: the answer to each research question, how it agrees or disagrees with prior work, what was unexpected and what new hypotheses follow. Conclusion is the short version of the answer and its significance, without new evidence.
+
+\subsection*{14. The five elements of the abstract}
+(1) Background: multilingual evaluation needs labels that low-resource languages lack. (2) Question: does label-free alignment predict translation and reasoning quality beyond resource level? (3) Approach: neuron-wise alignment on FLORES-200 in \textsc{Qwen3-14B-Base}, correlated with chrF++ and MGSM/AfriMGSM accuracy, with a resource-controlled partial correlation. (4) Results: partial $\rho = 0.86$ on translation; $\rho = 0.77$ on reasoning with a tiered shape; no privileged pivot. (5) Conclusion: alignment is a strong proxy for translation and a reliable indicator of whether a model can reason in a language.
+
+\subsection*{15. Reverse outline and ``but why?''}
+Reverse outline of the results section: P1 translation beyond resource; P2 reasoning across languages; P3 shape of the reasoning relationship; P4 pivots. Each paragraph opens with its purpose and closes with its interpretation, so the order matches the research questions. \emph{But why} does alignment predict quality? Because a language whose sentences land near their translations in the model's representation space can reuse what the model learned in other languages. \emph{But why} does reasoning plateau? Because once a language is integrated well enough, the problem is no longer the language but the mathematics, which the model already solves in English. \emph{But why} does the measure not rank the least-aligned languages? Because their alignments differ by less than the measure can resolve, which is what the finer measures next term will test.
+
+\subsection*{16. Impact}
+\emph{Impact:} a cheap way to know where a multilingual model will fail before anyone builds a benchmark. \emph{Who should pay attention:} the builders of low-resource benchmarks, specifically David Adelani (IrokoBench, AfriMGSM) and the Masakhane community, and Prof.\ Lee's ProxyLM line in our own lab. \emph{How should they change their behaviour:} report alignment alongside benchmark scores, and use it to decide which languages need new evaluation data first. \emph{How to convince them:} the translation result beyond resource level, replicated across three model families next term, with code that runs from one command.
+
+\subsection*{17. Reviewer comments and responses}
+\emph{Comment 1:} reasoning prompts did not use the native question label and answer cue. \emph{Response and change:} adopted the lm-evaluation-harness native format, stopping at the first blank line and reading the answer after the native answer phrase (Section~\ref{sec:method}); all reasoning numbers in this report use it.
+\emph{Comment 2:} sentence pooling depended on the tokenizer's padding side. \emph{Response and change:} positions are now counted over each sentence's own tokens (Section~\ref{sec:method}, Equation~1), and alignment was recomputed for every reasoning language.
+\emph{Comment 3:} the pivot comparison included the case where the target is the pivot. \emph{Response and change:} that case is now skipped and intervals resample source languages (Table~\ref{tab:pivots}).
+\emph{Comment 4:} long prompts could lose the query. \emph{Response and change:} prompts are truncated from the left; the affected translation pairs were rerun (Section~\ref{sec:method}).
+\emph{Comment 5:} source averages mix targets of different difficulty. \emph{Response and change:} chrF++ is standardised within each target (Equation~4; Table~\ref{tab:robust} shows the raw version for comparison).
+\emph{Comment 6:} results were not reproducible from the repository. \emph{Response and change:} all result files, generations and the two recomputation scripts are committed (Reproducibility).

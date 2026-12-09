@@ -71,3 +71,18 @@ Each writes a JSON to `results/` and logs to `results/slurm-*.log`. The reasonin
 write after every language, so a walltime timeout keeps all completed languages.
 
 See `docs/RUNBOOK.md` for the full walkthrough, including SSH/MFA and the gotchas.
+
+## Fall 2026 report: reproducing every number
+
+All result files and model generations from the Fall 2026 runs (Qwen3-14B-Base) are in `results/`.
+The report source, figures and analysis scripts are in `report/`. From the repository root:
+
+```
+python src/rescore_reason.py results/reason_mgsm_qwen_qwen3-14b-base_v2.json results/reason_mgsm_te_v2.json
+python src/rescore_reason.py results/reason_afrimgsm_qwen_qwen3-14b-base_v2.json results/reason_afrimgsm_twi_v2.json
+python src/recompute_mt.py results/mt_qwen_qwen3-14b-base.json results/mt_fix_v2.json
+python report/final_stats.py
+python report/figures.py
+```
+
+None of these steps needs a GPU. `report/final_stats.json` holds every statistic quoted in `report/report.pdf`.

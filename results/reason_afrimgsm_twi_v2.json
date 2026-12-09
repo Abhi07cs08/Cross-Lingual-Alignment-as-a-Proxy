@@ -1,0 +1,31 @@
+{
+  "dataset": "afrimgsm",
+  "model": "Qwen/Qwen3-14B-Base",
+  "measure": "anc",
+  "n_align": 800,
+  "n_reason": 250,
+  "pivots": {},
+  "per_lang": {
+    "twi": {
+      "cla": {
+        "en": 0.20287796797774363,
+        "fr": 0.20222916997305726
+      },
+      "cla_en": 0.20287796797774363,
+      "format": {
+        "q_label": "",
+        "q_sep": "",
+        "a_label": "",
+        "a_sep": "",
+        "answer_phrase": "o y\u025b",
+        "n_shots_with_cot": 8,
+        "n_shots": 8
+      },
+      "n_prompts_over_limit": 0,
+      "accuracy": 0.036,
+      "n": 250,
+      "n_no_answer": 34,
+      "example_prompt": "Rogger w\u0254 tennis b\u0254\u0254lo 5. Wat\u0254 tennis b\u0254\u0254lo konko 2 biem. Konko biara hy\u025b mu tennis b\u0254\u0254lo 3.\nRoger de b\u0254\u0254lo 5 na \u025bhy\u025b\u025b ase\u025b. Konko 2 a \u025bhy\u025b mu 3 biara \u025by\u025b tennis b\u0254\u0254lo 6. Ne nyiano y\u025b 11.\n\nNa computa nkron na \u025bw\u0254 server dan no mu. W\u0254 hyehy\u025b\u025b computa enum biem kaa ho dabiara, efiri \u025bdwoada k\u0254pem yawoada. Computa dodo\u0254 s\u025bn na \u025bw\u0254 server dan no mu?\nY\u025bw\u0254 nna dodo\u0254 4 firi \u025bdwoada k\u0254pem yawoada. W\u0254de computa 5 na kaa ho dabiara. \u025bkyer\u025b s\u025b computa dodo\u0254 4 * 5 = 20 na w\u0254de kaa ho. Na computa dodo\u0254 9 na \u025bw\u0254 h\u0254 mfitiase\u025b no, enti seisia ey\u025b computa dodo\u0254 9 + 20 = 29. Ne nnyiano y\u025b 29.\n\nNa Leah w\u0254 chocolates 32 \u025bna ne nua baa \u025bw\u0254 42. S\u025b \u0254mo dii 35 a, aka dodo\u0254 s\u025bn na \u025bmo w\u0254.\nNa Leah w\u0254 chocolates 32 \u025bna Leah nua baa nso w\u0254 42. \u025bkyer\u025bs\u025b\u025b na w\u0254n \u025bw\u0254 chocolates 32 + 42 = 74 dada. W\u0254n adi 35. Enti chocolates dodo\u0254 a w\u0254 san w\u0254 y\u025b 74 - 35 = 39. Ne nnyiano y\u025b 39.\n\nShawn w\u0254 agode\u025b num. Christmas mu no, \u0254nyaa agode\u025b mmienu firi ne maame ne ne papa h\u0254. \u0254w\u0254 agode\u025b ahen seisia?\n\u0254w\u0254 adode\u025b  5. \u0254nyaa 2 firi ne maame h\u0254, enti \u0254w\u0254 agode\u025b 5 + 2 = 7. \u025bna \u0254nyaa 2 biem firi ne papa h\u0254, enti agode\u025b dodo\u0254 \u0254w\u0254 y\u025b 7 + 2 = 9. Ne nnyiano y\u025b 9.\n\nNa Michael w\u0254 gold b\u0254\u0254lo 58. \u025bbenada no, \u0254yeraa golf b\u0254\u0254lo 23. Wukuada no, \u0254yeraa 2 biem. \u0254w\u0254 golf b\u0254\u0254lo dodo\u0254 s\u025bn eber\u025b a wukuada k\u0254\u0254 nawiey\u025b?\nMichael de golf b\u0254\u0254lo 58 na \u025bhy\u025b\u025b ase\u025b \u025bna \u0254yeraa 23, eno nti \u0254w\u0254 58 - 23 = 35. Akyireyi \u0254yeraa 2 biem, seisei \u0254w\u0254 b\u0254\u0254lo 35-2 = 33. Ne nnyianoo y\u025b 33.\n\nOlivia w\u0254 $23. \u0254t\u0254\u0254 bagels num ebiara y\u025b $3. Sika dodo\u0254 s\u025bn na aka?\nBagels biara 5 y\u025b $3 a ne \u025bw\u0254 s\u025b ne bo\u0254 y\u025b 5 * 3 = 15 dollarse. Olivia w\u0254 $23 mfitiase3 no, enti seisei \u0254w\u0254  23 - 15 = 8 dollase na aka. Ne nnyianoo y\u025b 8.\n\nNa Jason w\u0254 t\u0254fe 20. \u0254maa Denny t\u0254fe no bi. Afei Jason w\u0254 t\u0254fe 12. T\u0254fe dodo\u0254 s\u025bn na Jason de maa Denny?\nJason de t\u0254fe 20 na \u025bhy\u025b\u025b ase\u025b, nanso seisei \u0254w\u0254 12, enti \u0254maa Denny t\u0254fe 20 - 12 = 8. Ne nnyianoo y\u025b 8.\n\nS\u025b \u025bhy\u025bn mmi\u025bnsa na \u025bw\u0254 bia a w\u0254kora hy\u025bn na \u025bhy\u025bn mmienu duru a, \u025bhy\u025bn dodo\u0254 s\u025bn na \u025bw\u0254 \u025bhy\u025bn korabia h\u0254.\n\u025bhy\u025bn 3 na \u025bw\u0254 h\u0254 mfitiase\u025b no, 2 biem b\u025bkaa ho, enti seisei \u025bw\u0254s\u025b \u025by\u025b \u025bhy\u025bn 2 + 3 = 5. Ne nnyianoo y\u025b 5.\n\nJanet nnabodabo no to nkosua 16 da biara. \u03fddi mmi\u0511nsa an\u0254pa biara na \u0254de nnan ato burodo ama ne nnamfonom da biara. \u03fdt\u0254n de\u0511 aka no, dabodabo kosua mono biara $2 w\u0254 akuafo\u0254 dwam da biara. Sika s\u0511n w\u0254 dollars mu na \u0254nya dabia w\u0254 akuafo\u0254 dwam h\u0254?\n"
+    }
+  }
+}
